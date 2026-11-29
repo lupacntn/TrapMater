@@ -1,0 +1,3346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TRAPMETER · Oferecido por Central Matuê</title>
+<meta name="description" content="Descubra seu nível de trap, veja sua Aura, Postura, Marra e Carisma, personalize sua foto e concorra ao Card Dourado com brinde. Oferecido por Central Matuê.">
+<link rel="canonical" href="https://trapmeter.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trapmeter.com.br/">
+<meta property="og:title" content="TRAPMETER · Qual é o seu nível de trap?">
+<meta property="og:description" content="Personalize sua foto, descubra seu nível de trap e tente desbloquear o Card Dourado raro com brinde. Oferecido por Central Matuê.">
+<meta property="og:image" content="https://trapmeter.com.br/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TRAPMETER · Qual é o seu nível de trap?">
+<meta name="twitter:description" content="Descubra sua Aura, Postura, Marra e Carisma e concorra ao Card Dourado.">
+<meta name="twitter:image" content="https://trapmeter.com.br/og-cover.png">
+<meta name="theme-color" content="#050508">
+
+<!-- Fontes Archivo Black (display) e Inter (interface) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS para layout responsivo mobile-first e desktop -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Archivo Black"', 'Impact', '"Arial Black"', 'sans-serif'],
+          sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+        },
+        colors: {
+          trapbg: '#050508',
+          trappu: '#8b3dff',
+          trapbl: '#2f6bff',
+          trapcy: '#00d4ff',
+          trapgold: '#f5c542'
+        }
+      }
+    }
+  };
+</script>
+
+<style>
+  /* ==========================================================================
+     ATMÓSFERA DARK FUTURISTA, ANIMAÇÕES DE EQUALIZADOR, GLASSMORPHISM E OURO
+     ========================================================================== */
+  :root {
+    --bg: #050508;
+    --pu: #8b3dff;
+    --pu2: #b37dff;
+    --bl: #2f6bff;
+    --cy: #00d4ff;
+    --gold1: #fff4ba;
+    --gold2: #f5c542;
+    --gold3: #b8860b;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+    background-image:
+      radial-gradient(720px 460px at 92% -6%, rgba(139, 61, 255, 0.40), transparent 70%),
+      radial-gradient(580px 440px at -6% 100%, rgba(47, 107, 255, 0.34), transparent 70%),
+      radial-gradient(420px 320px at 50% 42%, rgba(0, 212, 255, 0.08), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  /* Grade futurista sutil sobre o fundo */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(circle at 50% 25%, #000 30%, transparent 92%);
+    -webkit-mask-image: radial-gradient(circle at 50% 25%, #000 30%, transparent 92%);
+  }
+
+  /* Glassmorphism premium */
+  .glass-card {
+    background: rgba(14, 14, 26, 0.80);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* Transição entre as 3 páginas separadas */
+  .page {
+    display: none;
+  }
+  .page.on {
+    display: block;
+    animation: pageIn 0.36s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Botão principal neon com brilho contínuo */
+  .btn-neon {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #8b3dff 0%, #4d5bff 52%, #2f6bff 100%);
+    box-shadow: 0 8px 30px rgba(139, 61, 255, 0.52);
+    transition: transform 0.12s ease, opacity 0.18s ease, box-shadow 0.2s ease;
+  }
+  .btn-neon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -65%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+    transform: skewX(-20deg);
+    animation: btnShine 3.2s infinite;
+    pointer-events: none;
+  }
+  .btn-neon:active {
+    transform: scale(0.97);
+  }
+  .btn-neon.is-locked {
+    opacity: 0.58;
+    filter: grayscale(0.35);
+    box-shadow: none;
+  }
+  .btn-neon.is-locked::after {
+    display: none;
+  }
+  @keyframes btnShine {
+    to { left: 140%; }
+  }
+
+  /* Botão dourado */
+  .btn-gold {
+    background: linear-gradient(95deg, #fff1a8 0%, #f5c542 48%, #d4940d 100%);
+    color: #1c1300;
+    box-shadow: 0 8px 32px rgba(245, 197, 66, 0.55);
+  }
+
+  /* Esconder barras de rolagem em carrosséis */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Sliders customizados */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #1b1b32;
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #b37dff, #00d4ff);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 12px rgba(139, 61, 255, 0.75);
+    cursor: pointer;
+  }
+  input[type="range"]:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* Canvas de fundo (partículas) e confetes */
+  #bg, #conf {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  #bg { z-index: 1; }
+  #conf { z-index: 110; }
+
+  /* Equalizador musical animado na base da tela */
+  .eqb {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 76px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    padding: 0 6px;
+    opacity: 0.36;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .eqb i {
+    flex: 1;
+    height: 100%;
+    transform-origin: bottom;
+    background: linear-gradient(180deg, #00d4ff 0%, #2f6bff 52%, #8b3dff 100%);
+    animation: eqAnim 0.72s infinite ease-in-out alternate;
+    border-radius: 4px 4px 0 0;
+    transition: transform 0.16s ease;
+  }
+  @keyframes eqAnim {
+    from { transform: scaleY(0.12); }
+    to   { transform: scaleY(1); }
+  }
+  body.mute .eqb {
+    opacity: 0.16;
+  }
+  body.mute .eqb i {
+    animation-play-state: paused;
+    transform: scaleY(0.09) !important;
+  }
+
+  /* Spinner do overlay de carregamento */
+  .ring {
+    width: 86px;
+    height: 86px;
+    border-radius: 999px;
+    border: 4px solid rgba(255, 255, 255, 0.12);
+    border-top-color: #8b3dff;
+    border-right-color: #00d4ff;
+    box-shadow: 0 0 36px rgba(139, 61, 255, 0.65);
+    animation: spinSimple 0.8s linear infinite;
+  }
+  @keyframes spinSimple {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Raios dourados giratórios do Card Dourado */
+  .gold-rays {
+    position: absolute;
+    width: 170vmax;
+    height: 170vmax;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(245, 197, 66, 0.22) 14deg,
+      transparent 28deg,
+      transparent 60deg,
+      rgba(255, 244, 186, 0.20) 74deg,
+      transparent 88deg
+    );
+    animation: spinRays 12s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes spinRays {
+    to { transform: rotate(360deg); }
+  }
+
+  .pop {
+    animation: popScale 0.56s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+  @keyframes popScale {
+    0%   { transform: scale(0.72); opacity: 0.4; }
+    62%  { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .gold-glow-img {
+    box-shadow: 0 14px 66px rgba(245, 197, 66, 0.72), 0 0 24px rgba(255, 244, 186, 0.4);
+    border: 2px solid #f5c542;
+  }
+
+  .gold-txt {
+    background: linear-gradient(180deg, #fff7cc 0%, #f5c542 55%, #c98e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 26px rgba(245, 197, 66, 0.65));
+  }
+
+  /* Toast flutuante */
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 24px);
+    z-index: 120;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.24s ease;
+  }
+  #toast.on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+</style>
+</head>
+
+<body class="font-sans antialiased selection:bg-trappu selection:text-white mute">
+
+<!-- Canvas de partículas neon ao fundo -->
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<!-- ==========================================================================
+     HEADER FIXO COMPACTO
+     ========================================================================== -->
+<header class="sticky top-0 z-30 w-full bg-trapbg/85 backdrop-blur-xl border-b border-white/10">
+  <div class="max-w-lg mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+    <!-- Logo + assinatura (1 clique volta à Pág. 1; 5 cliques rápidos abrem Painel Admin) -->
+    <button type="button" id="logoHome" class="flex flex-col items-start text-left select-none focus:outline-none active:scale-95 transition" title="Voltar à Página 1">
+      <span class="font-display text-[19px] leading-none tracking-wider text-white drop-shadow-[0_0_14px_rgba(139,61,255,0.85)]">
+        TRAPMETER
+      </span>
+      <span class="text-[10px] font-semibold text-slate-400 mt-1 leading-none">
+        by <strong class="text-slate-100">Central Matuê</strong>
+      </span>
+    </button>
+
+    <!-- Controles de Áudio sempre visíveis -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="openTracks" aria-label="Escolher beat"
+        class="h-10 px-3 rounded-full border border-trappu/50 bg-trappu/15 hover:bg-trappu/25 active:scale-95 transition flex items-center gap-2 max-w-[152px]">
+        <span id="liveDot" class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+        <span id="trkLabel" class="text-[11px] font-bold text-white truncate">Dark Trap</span>
+      </button>
+
+      <button type="button" id="snd" aria-label="Ligar ou desligar o som"
+        class="h-10 w-10 rounded-full border border-white/15 bg-white/5 text-white active:scale-95 transition flex items-center justify-center text-base font-bold shrink-0">
+        ♪
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Faixa discreta exibida somente enquanto o navegador aguarda o 1º toque para desbloquear áudio -->
+<button type="button" id="audioUnlockBar"
+  class="hidden relative z-20 w-full bg-gradient-to-r from-trappu/30 via-trapbl/25 to-trapcy/20 border-b border-trappu/45 px-4 py-2 text-center text-xs font-bold text-purple-100 hover:bg-trappu/35 active:opacity-80 transition cursor-pointer">
+  🔊 Som pronto · Toque em qualquer lugar para liberar o beat <span class="underline ml-1">Ativar agora</span>
+</button>
+
+<!-- ==========================================================================
+     CONTEÚDO PRINCIPAL — 3 PÁGINAS SEPARADAS
+     ========================================================================== -->
+<main class="relative z-10 max-w-lg mx-auto px-4 pt-4 pb-6">
+
+  <!-- Barra limpa de progresso no topo -->
+  <div class="flex items-center justify-between gap-3 mb-4 px-3.5 py-2 rounded-full bg-[#0d0d1a]/80 border border-white/10 backdrop-blur-md">
+    <span id="pageLabel" class="text-[11px] font-bold text-slate-200 tracking-wide">Página 1 de 3 · Seus Dados</span>
+    <div class="flex items-center gap-1.5">
+      <span id="dot1" class="h-1.5 w-8 rounded-full bg-gradient-to-r from-trappu to-trapcy shadow-[0_0_10px_#8b3dff] transition-all"></span>
+      <span id="dot2" class="h-1.5 w-5 rounded-full bg-white/15 transition-all"></span>
+      <span id="dot3" class="h-1.5 w-5 rounded-full bg-white/15 transition-all"></span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PÁGINA 1: DADOS E FOTO (SEM DATA DE ANIVERSÁRIO)
+       ======================================================================== -->
+  <section id="page-1" class="page on">
+    <!-- Banner de Desafio (?desafio=NOME&score=XX) -->
+    <div id="challengeHome" class="hidden mb-4 p-4 rounded-2xl border border-trappu/75 bg-gradient-to-br from-trappu/25 to-trapbl/15 shadow-[0_8px_30px_rgba(139,61,255,0.22)]">
+      <div id="chHomeTitle" class="font-display text-sm uppercase text-white mb-1">🔥 Você foi desafiado</div>
+      <p id="chHomeText" class="text-xs text-purple-100 leading-relaxed m-0"></p>
+    </div>
+
+    <!-- Hero -->
+    <h1 class="font-display text-[32px] sm:text-[44px] leading-[0.98] uppercase tracking-tight text-white drop-shadow-[0_0_28px_rgba(139,61,255,0.48)] mb-2">
+      Qual é o seu nível de <span class="bg-gradient-to-r from-[#b37dff] via-[#4f7cff] to-[#00d4ff] bg-clip-text text-transparent">trap?</span>
+    </h1>
+    <p class="text-sm text-slate-300 leading-relaxed mb-3.5">
+      Descubra sua <strong class="text-white">Aura, Postura, Marra e Carisma</strong>, personalize sua foto e concorra ao raríssimo <strong class="text-amber-300">Card Dourado com brinde</strong>.
+    </p>
+
+    <!-- Badges -->
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold border border-amber-400/70 bg-gradient-to-r from-amber-400/20 to-amber-600/10 text-amber-200 shadow-[0_0_18px_rgba(245,197,66,0.16)]">
+        🏆 Chance de Card Dourado
+      </span>
+      <span id="attemptsBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border border-white/15 bg-[#121222]/90 text-slate-200">
+        Tentativas: 0/3
+      </span>
+    </div>
+
+    <!-- Banner promocional do futuro novo som trap (exibido quando CONFIG.tracks[0].enabled === true) -->
+    <div id="promoHome" class="hidden mb-4 p-3.5 rounded-2xl border border-trappu/65 bg-gradient-to-r from-trappu/25 to-trapbl/15 flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-trappu to-trapbl flex items-center justify-center text-xl shrink-0">🎵</div>
+      <div class="min-w-0 flex-1">
+        <div id="promoBadge" class="text-[10px] font-extrabold uppercase tracking-widest text-purple-300">NOVO SOM</div>
+        <div id="promoTitle" class="text-sm font-bold text-white truncate"></div>
+        <div id="promoArtist" class="text-xs text-slate-300 truncate"></div>
+      </div>
+      <button type="button" id="promoPlay" class="min-h-[38px] px-3.5 rounded-xl bg-white/15 border border-white/25 text-white font-display text-[11px] uppercase active:scale-95 transition shrink-0">
+        Ouvir
+      </button>
+    </div>
+
+    <!-- Carrossel clicável dos 5 beats direto na Página 1 -->
+    <div class="mb-4">
+      <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-widest text-purple-300 mb-2">
+        <span>🎛️ 5 Beats Trap Disponíveis</span>
+        <span id="beatStatusMini" class="text-slate-300">Toque para escolher</span>
+      </div>
+      <div id="beatCarousel" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+    </div>
+
+    <!-- Card do Formulário -->
+    <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+      <!-- 1. Nome ou vulgo -->
+      <div>
+        <label for="name" class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-200 mb-1.5">
+          <span>1. Nome ou vulgo</span>
+          <span class="text-[10px] font-semibold text-purple-300 normal-case tracking-normal">Obrigatório</span>
+        </label>
+        <input type="text" id="name" maxlength="20" placeholder="Ex: Reverso" autocomplete="off"
+          class="w-full h-12 px-4 rounded-2xl bg-[#070710] border border-white/15 text-white text-base font-semibold placeholder-slate-500 focus:outline-none focus:border-trappu focus:ring-2 focus:ring-trappu/30 transition">
+      </div>
+
+      <!-- 2. @ do Instagram -->
+      <div>
+        <label for="ig" class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-200 mb-1.5">
+          <span>2. Seu @ do Instagram</span>
+          <span class="text-[10px] font-semibold text-slate-400 normal-case tracking-normal">Valida 3 cards + brinde</span>
+        </label>
+        <div class="relative flex items-center">
+          <span class="absolute left-4 text-base font-extrabold text-purple-400 pointer-events-none">@</span>
+          <input type="text" id="ig" maxlength="30" placeholder="seuusuario" autocomplete="off" autocapitalize="none" spellcheck="false"
+            class="w-full h-12 pl-9 pr-4 rounded-2xl bg-[#070710] border border-white/15 text-white text-base font-semibold placeholder-slate-500 focus:outline-none focus:border-trappu focus:ring-2 focus:ring-trappu/30 transition">
+        </div>
+      </div>
+
+      <!-- 3. Vibe hoje -->
+      <div>
+        <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-200 mb-1.5">3. Sua vibe hoje</span>
+        <div id="vibeGrid" class="grid grid-cols-2 gap-2">
+          <button type="button" data-vibe="MADRUGADA" class="vibe-btn min-h-[46px] px-3 py-2.5 rounded-2xl border border-trappu bg-gradient-to-br from-trappu/30 to-trapbl/20 text-white text-xs sm:text-sm font-bold shadow-[0_0_16px_rgba(139,61,255,0.28)] active:scale-95 transition">🌙 Madrugada</button>
+          <button type="button" data-vibe="ESTÚDIO" class="vibe-btn min-h-[46px] px-3 py-2.5 rounded-2xl border border-white/10 bg-[#080812] text-slate-300 text-xs sm:text-sm font-bold hover:border-white/25 active:scale-95 transition">🎛️ Estúdio</button>
+          <button type="button" data-vibe="NA PISTA" class="vibe-btn min-h-[46px] px-3 py-2.5 rounded-2xl border border-white/10 bg-[#080812] text-slate-300 text-xs sm:text-sm font-bold hover:border-white/25 active:scale-95 transition">🔥 Na Pista</button>
+          <button type="button" data-vibe="LOW PROFILE" class="vibe-btn min-h-[46px] px-3 py-2.5 rounded-2xl border border-white/10 bg-[#080812] text-slate-300 text-xs sm:text-sm font-bold hover:border-white/25 active:scale-95 transition">🖤 Low Profile</button>
+        </div>
+      </div>
+
+      <!-- 4. Gênero (opcional) -->
+      <div>
+        <span class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-200 mb-1.5">
+          <span>4. Gênero</span>
+          <span class="text-[10px] font-semibold text-slate-400 normal-case tracking-normal">(opcional)</span>
+        </span>
+        <div id="genGrid" class="grid grid-cols-2 gap-2">
+          <button type="button" data-gen="" class="gen-btn min-h-[44px] px-2.5 py-2 rounded-2xl border border-trappu bg-gradient-to-br from-trappu/30 to-trapbl/20 text-white text-xs font-bold active:scale-95 transition">Não informar</button>
+          <button type="button" data-gen="Masculino" class="gen-btn min-h-[44px] px-2.5 py-2 rounded-2xl border border-white/10 bg-[#080812] text-slate-300 text-xs font-bold hover:border-white/25 active:scale-95 transition">Masculino</button>
+          <button type="button" data-gen="Feminino" class="gen-btn min-h-[44px] px-2.5 py-2 rounded-2xl border border-white/10 bg-[#080812] text-slate-300 text-xs font-bold hover:border-white/25 active:scale-95 transition">Feminino</button>
+          <button type="button" data-gen="Não-binário" class="gen-btn min-h-[44px] px-2.5 py-2 rounded-2xl border border-white/10 bg-[#080812] text-slate-300 text-xs font-bold hover:border-white/25 active:scale-95 transition">Não-binário</button>
+        </div>
+      </div>
+
+      <!-- 5. Upload de foto + Foto demo -->
+      <div>
+        <span class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-200 mb-1.5">
+          <span>5. Sua foto</span>
+          <span class="text-[10px] font-semibold text-slate-400 normal-case tracking-normal">JPG, PNG ou WEBP</span>
+        </span>
+        <div id="drop" role="button" tabindex="0" aria-label="Enviar sua foto"
+          class="w-full min-h-[136px] p-4 rounded-2xl border-2 border-dashed border-trappu/75 bg-[#070710] hover:bg-trappu/10 active:scale-[0.99] transition cursor-pointer flex flex-col items-center justify-center gap-2 text-center overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-trappu/20 border border-trappu/45 flex items-center justify-center text-xl">📸</div>
+          <span class="text-sm font-bold text-slate-100">Toque ou arraste sua foto aqui</span>
+          <span class="text-[11px] text-slate-400">Processada 100% no seu aparelho · nada sai daqui</span>
+        </div>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+
+        <div class="flex items-center justify-between gap-2 mt-2.5">
+          <span class="text-[11px] text-slate-400">Quer testar tudo agora?</span>
+          <button type="button" id="useDemo"
+            class="px-3.5 py-2 rounded-xl border border-trappu/50 bg-trappu/15 hover:bg-trappu/25 active:scale-95 transition text-xs font-bold text-purple-200">
+            ⚡ Usar foto demo
+          </button>
+        </div>
+      </div>
+
+      <!-- Erros e alerta de limite -->
+      <div id="err" class="min-h-[18px] text-xs font-bold text-rose-400"></div>
+      <div id="startLimitBox" class="hidden p-3.5 rounded-2xl border border-rose-500/60 bg-rose-500/15 text-xs font-semibold text-rose-100 text-center leading-relaxed"></div>
+
+      <!-- Botão principal Página 1 -->
+      <button type="button" id="goToStudio"
+        class="btn-neon w-full min-h-[54px] px-5 py-3.5 rounded-2xl font-display text-sm sm:text-base uppercase tracking-wide text-white flex items-center justify-center gap-2">
+        Personalizar minha foto →
+      </button>
+
+      <!-- Botão opcional para rever último card gerado -->
+      <button type="button" id="viewLastCardBtn"
+        class="hidden w-full min-h-[46px] px-4 py-3 rounded-2xl border border-trappu/55 bg-trappu/15 font-display text-xs uppercase text-purple-100 active:scale-95 transition">
+        Ver meu último card gerado
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PÁGINA 2: ESTÚDIO SEPARADO (FILTROS, STICKERS E FORMATO EM 3 ABAS)
+       ======================================================================== -->
+  <section id="page-2" class="page">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <button type="button" id="backToStart"
+        class="h-10 px-3.5 rounded-xl border border-white/15 bg-[#0f0f1d]/90 text-xs font-bold text-slate-100 hover:border-white/30 active:scale-95 transition inline-flex items-center gap-1.5">
+        ← Dados
+      </button>
+      <span id="studioAttempts" class="inline-flex items-center px-3 py-1.5 rounded-full text-[11px] font-bold border border-white/15 bg-[#121222]/90 text-slate-200">
+        Restam 3 cards
+      </span>
+    </div>
+
+    <div class="glass-card rounded-3xl p-4 sm:p-5">
+      <h2 class="font-display text-xl sm:text-2xl uppercase text-white mb-1">Estúdio Trap</h2>
+      <p class="text-xs text-slate-400 mb-3">Ajuste o filtro, cole stickers na foto e escolha o formato do seu card.</p>
+
+      <!-- Palco Canvas 900x960 com Pointer Events -->
+      <div class="relative rounded-2xl overflow-hidden border border-trappu/45 bg-black shadow-2xl">
+        <canvas id="cv" class="block w-full h-auto" style="touch-action:none"></canvas>
+        <div class="pointer-events-none absolute left-2.5 bottom-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-bold text-slate-100">
+          Arraste os stickers direto na foto
+        </div>
+      </div>
+
+      <!-- 3 Abas organizadas -->
+      <div class="grid grid-cols-3 gap-1.5 p-1.5 mt-4 mb-3 rounded-2xl bg-[#070710] border border-white/10" role="tablist">
+        <button type="button" data-tab="tab-filters" class="stab min-h-[42px] rounded-xl font-bold text-xs text-white bg-gradient-to-br from-trappu to-trapbl shadow-[0_4px_16px_rgba(139,61,255,0.45)] transition">
+          🎨 Filtros
+        </button>
+        <button type="button" data-tab="tab-stickers" class="stab min-h-[42px] rounded-xl font-bold text-xs text-slate-400 hover:text-white transition">
+          ✨ Stickers
+        </button>
+        <button type="button" data-tab="tab-format" class="stab min-h-[42px] rounded-xl font-bold text-xs text-slate-400 hover:text-white transition">
+          📐 Formato
+        </button>
+      </div>
+
+      <!-- ABA 1: 9 FILTROS + INTENSIDADE -->
+      <div id="tab-filters" class="tab-pane">
+        <div id="chips" class="flex gap-2 overflow-x-auto pb-2 no-scrollbar"></div>
+        <div class="mt-2 p-3.5 rounded-2xl bg-[#070710] border border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] font-extrabold uppercase text-slate-300 w-20 shrink-0">Intensidade</span>
+            <input type="range" id="k" min="0" max="100" value="100">
+            <strong id="kv" class="text-xs font-extrabold text-white w-10 text-right shrink-0">100%</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 2: STICKERS + TAMANHO + GIRAR + REMOVER/LIMPAR -->
+      <div id="tab-stickers" class="tab-pane hidden">
+        <div id="stk" class="flex flex-wrap gap-1.5 max-h-[176px] overflow-y-auto pr-1 pb-2"></div>
+        <div class="mt-2 p-3.5 rounded-2xl bg-[#070710] border border-white/10 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] font-extrabold uppercase text-slate-300 w-16 shrink-0">Tamanho</span>
+            <input type="range" id="ssz" min="50" max="260" value="125" disabled>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] font-extrabold uppercase text-slate-300 w-16 shrink-0">Girar</span>
+            <input type="range" id="srot" min="-45" max="45" value="0" disabled>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" id="sdel" class="min-h-[42px] px-3 py-2 rounded-xl border border-white/15 bg-[#10101e] font-display text-[11px] uppercase text-slate-200 active:scale-95 transition">
+              Remover
+            </button>
+            <button type="button" id="sclr" class="min-h-[42px] px-3 py-2 rounded-xl border border-white/15 bg-[#10101e] font-display text-[11px] uppercase text-slate-200 active:scale-95 transition">
+              Limpar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 3: FORMATO STORIES (9:16) OU FEED (4:5) -->
+      <div id="tab-format" class="tab-pane hidden">
+        <div id="fmtRow" class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-fmt="story" class="fmt-card p-3.5 rounded-2xl border border-trappu bg-gradient-to-br from-trappu/25 to-trapbl/15 text-left active:scale-95 transition">
+            <strong class="block font-display text-xs uppercase text-white mb-1">📱 Stories (9:16)</strong>
+            <span class="block text-[11px] text-slate-300 leading-snug">1080×1920 · Tela cheia pro Instagram e WhatsApp</span>
+          </button>
+          <button type="button" data-fmt="feed" class="fmt-card p-3.5 rounded-2xl border border-white/10 bg-[#070710] text-left active:scale-95 transition">
+            <strong class="block font-display text-xs uppercase text-slate-200 mb-1">🖼️ Feed (4:5)</strong>
+            <span class="block text-[11px] text-slate-400 leading-snug">1080×1350 · Retrato perfeito para postar no feed</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="studioLimitBox" class="hidden mt-3 p-3.5 rounded-2xl border border-rose-500/60 bg-rose-500/15 text-xs font-semibold text-rose-100 text-center leading-relaxed"></div>
+
+      <!-- Botão principal Página 2 -->
+      <button type="button" id="mk"
+        class="btn-neon mt-4 w-full min-h-[54px] px-5 py-3.5 rounded-2xl font-display text-sm sm:text-base uppercase tracking-wide text-white flex items-center justify-center gap-2">
+        Revelar nível e gerar card →
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PÁGINA 3: RESULTADO E CARD PRONTO
+       ======================================================================== -->
+  <section id="page-3" class="page">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <button type="button" id="backToEdit"
+        class="h-10 px-3.5 rounded-xl border border-white/15 bg-[#0f0f1d]/90 text-xs font-bold text-slate-100 hover:border-white/30 active:scale-95 transition inline-flex items-center gap-1.5">
+        ← Editar foto
+      </button>
+      <span id="cardAttempts" class="inline-flex items-center px-3 py-1.5 rounded-full text-[11px] font-bold border border-white/15 bg-[#121222]/90 text-slate-200">
+        1/3
+      </span>
+    </div>
+
+    <!-- Box fixo do Card Dourado (aparece quando o usuário ganha o brinde) -->
+    <div id="goldPrizeBox" class="hidden mb-4 p-5 rounded-3xl border-2 border-amber-400 bg-gradient-to-br from-amber-500/25 via-amber-900/20 to-[#0d0b14] text-center shadow-[0_0_42px_rgba(245,197,66,0.28)]">
+      <div class="font-display text-base uppercase text-amber-200 mb-1.5">🏆 Card Dourado Desbloqueado!</div>
+      <p class="text-xs text-amber-100/95 leading-relaxed mb-3">
+        Você tirou a edição ultra rara e <strong class="text-white">ganhou um brinde oficial</strong> da Central Matuê. Salve o card abaixo e envie no Direct de <strong class="text-white">@centralmatueee</strong> junto com este código:
+      </p>
+      <div id="goldCodeDisplay" class="inline-block px-4 py-2.5 mb-3 rounded-xl bg-black/70 border border-dashed border-amber-400 font-display text-base tracking-widest text-amber-200">
+        CM-GOLD-0000-00
+      </div>
+      <button type="button" id="copyGoldCode" class="btn-gold w-full min-h-[48px] px-4 py-3 rounded-2xl font-display text-xs uppercase active:scale-95 transition">
+        Copiar código do brinde
+      </button>
+    </div>
+
+    <!-- Placar + 4 Características Pessoais: AURA, POSTURA, MARRA e CARISMA -->
+    <div class="glass-card rounded-3xl p-5 text-center mb-4">
+      <div id="who" class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-300"></div>
+      <div id="pct" class="font-display text-[76px] sm:text-[106px] leading-none my-2 text-white drop-shadow-[0_0_38px_rgba(139,61,255,0.85)]">0%</div>
+      <div id="cls" class="font-display text-2xl sm:text-3xl uppercase bg-gradient-to-r from-[#b37dff] to-[#00d4ff] bg-clip-text text-transparent"></div>
+      <div id="arch" class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-purple-300 mt-1"></div>
+
+      <div id="vsRes" class="hidden my-3 p-3 rounded-2xl text-xs font-bold leading-snug"></div>
+      <p id="quote" class="italic text-sm text-slate-200 leading-relaxed my-3"></p>
+
+      <div id="statsGrid" class="grid grid-cols-2 gap-2.5 mt-3 text-left"></div>
+    </div>
+
+    <!-- Card PNG de Alta Resolução + Ações -->
+    <div class="glass-card rounded-3xl p-4 sm:p-5">
+      <h2 id="cardHeading" class="font-display text-lg uppercase text-center text-white mb-3">Seu card está pronto</h2>
+
+      <img id="cardimg" alt="Card oficial TRAPMETER"
+        class="w-full max-w-[360px] mx-auto block rounded-2xl border border-white/15 shadow-[0_14px_55px_rgba(139,61,255,0.48)] mb-4">
+
+      <div class="space-y-2.5">
+        <button type="button" id="dl"
+          class="btn-neon w-full min-h-[54px] px-5 py-3.5 rounded-2xl font-display text-sm sm:text-base uppercase tracking-wide text-white flex items-center justify-center gap-2">
+          ⬇️ Baixar meu card
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="sh"
+            class="min-h-[48px] px-3 py-3 rounded-2xl border border-trappu/65 bg-trappu/20 hover:bg-trappu/30 font-display text-xs uppercase text-white active:scale-95 transition">
+            📲 Compartilhar
+          </button>
+          <button type="button" id="challengeBtn"
+            class="min-h-[48px] px-3 py-3 rounded-2xl border border-trapbl/65 bg-trapbl/20 hover:bg-trapbl/30 font-display text-xs uppercase text-white active:scale-95 transition">
+            🔥 Desafiar
+          </button>
+        </div>
+
+        <button type="button" id="redo"
+          class="w-full min-h-[46px] px-4 py-3 rounded-2xl border border-white/15 bg-[#080812] font-display text-xs uppercase text-slate-200 active:scale-95 transition">
+          Fazer outro teste
+        </button>
+      </div>
+
+      <p id="hint" class="text-[11px] text-slate-400 text-center mt-3 mb-0 leading-relaxed">
+        No celular, se o download não iniciar, segure a imagem acima e toque em “Salvar imagem”.
+      </p>
+    </div>
+
+    <!-- Banner de divulgação do futuro Novo Som na Página 3 (condicional) -->
+    <div id="promoCard" class="hidden mt-4 p-3.5 rounded-2xl border border-trappu/65 bg-gradient-to-r from-trappu/25 to-trapbl/15 flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-trappu to-trapbl flex items-center justify-center text-xl shrink-0">🔊</div>
+      <div class="min-w-0 flex-1">
+        <div id="promoCardBadge" class="text-[10px] font-extrabold uppercase tracking-widest text-purple-300">OUÇA AGORA</div>
+        <div id="promoCardTitle" class="text-sm font-bold text-white truncate"></div>
+        <div id="promoCardArtist" class="text-xs text-slate-300 truncate"></div>
+      </div>
+      <a id="promoCardLink" href="#" target="_blank" rel="noopener"
+        class="min-h-[38px] px-3.5 rounded-xl bg-white/15 border border-white/25 text-white font-display text-[11px] uppercase inline-flex items-center shrink-0">
+        Ouvir ↗
+      </a>
+    </div>
+
+    <!-- Bloco CTA Central Matuê -->
+    <div class="mt-4 p-5 rounded-3xl border border-trappu/45 bg-gradient-to-br from-trappu/20 via-[#0e0e1c] to-trapbl/15 text-center">
+      <div class="font-display text-base uppercase text-white mb-1">Postou nos Stories? Marca a gente</div>
+      <p class="text-xs text-slate-300 mb-3.5">Os melhores resultados aparecem no perfil oficial da Central Matuê.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a id="igFollow" href="https://instagram.com/centralmatueee" target="_blank" rel="noopener"
+          class="btn-neon min-h-[48px] px-4 py-3 rounded-2xl font-display text-xs uppercase text-white flex items-center justify-center">
+          Seguir @centralmatueee ↗
+        </a>
+        <button type="button" id="copyTag"
+          class="min-h-[48px] px-4 py-3 rounded-2xl border border-white/15 bg-[#080812] font-display text-xs uppercase text-slate-100 active:scale-95 transition">
+          Copiar @centralmatueee
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Rodapé -->
+<footer class="relative z-10 max-w-lg mx-auto px-4 py-3 flex items-center justify-center gap-4 text-[11px] text-slate-400">
+  <span>© TRAPMETER · Central Matuê</span>
+  <button type="button" id="openPrivacy" class="underline hover:text-white transition cursor-pointer">Sobre & Privacidade</button>
+</footer>
+
+<!-- Equalizador musical animado na base da tela -->
+<div id="eqBars" class="eqb" aria-hidden="true"></div>
+
+<!-- Canvas de confetes (normal e dourado) -->
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<!-- ==========================================================================
+     LOADING RÁPIDO (1.4s)
+     ========================================================================== -->
+<div id="loadingOverlay" role="status" aria-live="polite"
+  class="hidden fixed inset-0 z-50 bg-trapbg/95 backdrop-blur-xl flex-col items-center justify-center p-6 text-center">
+  <div class="ring mb-5"></div>
+  <h2 id="phrase" class="font-display text-xl uppercase text-white tracking-wide mb-3">Medindo sua aura…</h2>
+  <div class="w-full max-w-xs h-2 rounded-full bg-white/10 overflow-hidden">
+    <div id="lb" class="h-full w-[18%] bg-gradient-to-r from-trappu to-trapcy transition-all duration-300"></div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     OVERLAY CINEMATOGRÁFICO DO CARD DOURADO (BRINDE)
+     ========================================================================== -->
+<div id="goldOverlay" role="dialog" aria-modal="true" aria-label="Você ganhou o Card Dourado"
+  class="hidden fixed inset-0 z-[95] items-center justify-center p-4 bg-[radial-gradient(circle_at_center,rgba(245,197,66,0.34),rgba(5,5,8,0.96)_68%)] overflow-hidden">
+  <div class="gold-rays"></div>
+  <div class="relative z-10 w-full max-w-md p-6 rounded-3xl border-2 border-amber-400 bg-gradient-to-b from-[#211805] to-[#0b0a14] text-center shadow-[0_0_80px_rgba(245,197,66,0.5)] pop">
+    <div class="text-6xl leading-none mb-2 drop-shadow-[0_0_24px_rgba(245,197,66,0.9)]">🏆</div>
+    <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/60 text-amber-200 text-[10px] font-extrabold uppercase tracking-widest mb-2">
+      ✨ Edição Ultra Rara · 1,5% ✨
+    </span>
+    <h3 class="font-display text-2xl sm:text-3xl uppercase leading-tight bg-gradient-to-r from-[#fff4ba] via-[#f5c542] to-[#ffcf40] bg-clip-text text-transparent mb-2">
+      Card Dourado Raro!
+    </h3>
+    <p class="text-sm text-amber-100 leading-relaxed mb-3">
+      Parabéns, <strong id="goldWinnerName" class="text-white"></strong>! Entre milhares de testes, você desbloqueou a edição ultra rara e <strong class="text-white">ganhou um brinde oficial</strong> da Central Matuê.
+    </p>
+    <div class="flex items-center justify-between gap-2 p-2.5 pl-4 rounded-2xl bg-black/70 border border-dashed border-amber-400 my-3">
+      <code id="goldModalCode" class="font-mono text-sm sm:text-base font-extrabold tracking-widest text-amber-200 break-all">CM-GOLD-0000-00</code>
+      <button type="button" id="copyGoldModalCode" class="btn-gold px-3.5 py-2 rounded-xl font-display text-[11px] uppercase active:scale-95 transition shrink-0">
+        Copiar
+      </button>
+    </div>
+    <p class="text-xs text-amber-100/90 leading-relaxed mb-4">
+      Salve seu Card Dourado na tela seguinte e envie no Direct da <strong class="text-white">@centralmatueee</strong> junto com este código para validar seu prêmio.
+    </p>
+    <button type="button" id="closeGoldOverlay" class="btn-gold w-full min-h-[52px] px-5 py-3.5 rounded-2xl font-display text-sm uppercase tracking-wide active:scale-95 transition">
+      Ver meu Card Dourado ✨
+    </button>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL SELETOR DE BEATS / NOVO SOM
+     ========================================================================== -->
+<div id="trackModal" role="dialog" aria-modal="true" aria-label="Escolher beat ou som"
+  class="hidden fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm items-end sm:items-center justify-center p-4">
+  <div class="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl bg-[#141424] border border-white/15 p-5 shadow-2xl">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-display text-base uppercase text-white m-0">🔊 Beats Disponíveis</h3>
+      <button type="button" id="closeTracks" aria-label="Fechar"
+        class="w-9 h-9 rounded-full border border-white/15 bg-white/5 text-white text-lg flex items-center justify-center active:scale-95">
+        ×
+      </button>
+    </div>
+    <p class="text-xs text-slate-400 mb-3">Troca 100% isolada — nenhum beat se mistura com o anterior:</p>
+    <div id="trackList" class="space-y-2"></div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL SOBRE & PRIVACIDADE
+     ========================================================================== -->
+<div id="privacyModal" role="dialog" aria-modal="true" aria-label="Sobre e Privacidade"
+  class="hidden fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm items-end sm:items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-3xl bg-[#141424] border border-white/15 p-5 shadow-2xl">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="font-display text-base uppercase text-white m-0">🔒 Sobre & Privacidade</h3>
+      <button type="button" id="closePrivacy" aria-label="Fechar"
+        class="w-9 h-9 rounded-full border border-white/15 bg-white/5 text-white text-lg flex items-center justify-center active:scale-95">
+        ×
+      </button>
+    </div>
+    <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+      <p class="m-0">O <strong class="text-white">TRAPMETER</strong> é uma experiência interativa de entretenimento oferecida pela <strong class="text-white">Central Matuê</strong>.</p>
+      <p class="m-0"><strong class="text-white">Sua foto fica no seu aparelho:</strong> filtros, stickers e o card PNG final são processados exclusivamente no navegador, sem envio da foto para servidores.</p>
+      <p class="m-0"><strong class="text-white">Limite e brinde:</strong> cada pessoa pode gerar até <strong class="text-white">3 cards</strong>. O @ do Instagram (e a trava por IP quando ativa no servidor) evita spam e valida quem desbloquear o Card Dourado.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     PAINEL ADMIN PROTEGIDO POR SENHA (5 CLIQUES RÁPIDOS NO LOGO TRAPMETER)
+     ========================================================================== -->
+<div id="devModal" role="dialog" aria-modal="true" aria-label="Acesso Admin"
+  class="hidden fixed inset-0 z-[85] bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-3xl bg-[#141424] border border-amber-400/45 p-5 shadow-2xl">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-display text-base uppercase text-amber-300 m-0">🔐 Painel Admin</h3>
+      <button type="button" id="closeDev" aria-label="Fechar"
+        class="w-9 h-9 rounded-full border border-white/15 bg-white/5 text-white text-lg flex items-center justify-center active:scale-95">
+        ×
+      </button>
+    </div>
+
+    <!-- Tela de senha -->
+    <div id="devAuthBox">
+      <p class="text-xs text-slate-300 mb-3 leading-relaxed">Área restrita. Digite a senha numérica para liberar geração ilimitada de cards e controles do Card Dourado.</p>
+      <input type="password" id="devPin" inputmode="numeric" maxlength="16" placeholder="Digite a senha" autocomplete="off"
+        class="w-full h-12 px-4 rounded-2xl bg-[#070710] border border-white/15 text-white text-base font-bold tracking-widest placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+      <div id="devErr" class="min-h-[18px] text-xs font-bold text-rose-400 mt-2"></div>
+      <button type="button" id="devUnlock" class="btn-neon mt-2 w-full min-h-[48px] px-4 py-3 rounded-2xl font-display text-xs uppercase text-white">
+        Desbloquear painel
+      </button>
+    </div>
+
+    <!-- Controles liberados após senha correta -->
+    <div id="devControlsBox" class="hidden space-y-2.5">
+      <p id="devStatusTxt" class="text-xs text-emerald-300 font-semibold mb-2">
+        Acesso Admin liberado · Modo ilimitado (∞) ativo nesta sessão.
+      </p>
+      <button type="button" id="devToggleUnlimited" class="w-full min-h-[46px] px-4 py-3 rounded-2xl border border-trappu/65 bg-trappu/25 font-display text-xs uppercase text-white active:scale-95 transition">
+        Modo ilimitado: ATIVO (∞)
+      </button>
+      <button type="button" id="devForceGold" class="btn-gold w-full min-h-[46px] px-4 py-3 rounded-2xl font-display text-xs uppercase active:scale-95 transition">
+        🏆 Forçar Card Dourado no próximo card
+      </button>
+      <button type="button" id="devResetLimit" class="w-full min-h-[46px] px-4 py-3 rounded-2xl border border-white/15 bg-[#080812] font-display text-xs uppercase text-slate-200 active:scale-95 transition">
+        ♻️ Resetar limite local (0/3)
+      </button>
+      <button type="button" id="devLock" class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border border-rose-500/45 bg-rose-500/15 font-display text-xs uppercase text-rose-200 active:scale-95 transition">
+        🔒 Sair e bloquear painel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast de feedback (sem alert/confirm) -->
+<div id="toast" role="status" aria-live="polite"
+  class="px-4 py-2.5 rounded-full bg-[#17172c] border border-purple-400 text-white text-xs font-bold shadow-[0_10px_32px_rgba(0,0,0,0.75)] max-w-[92vw] text-center">
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     CONFIGURAÇÃO CENTRAL DO TRAPMETER
+     --------------------------------------------------------------------------
+     1) BRECHA PRONTA PARA O SEU FUTURO NOVO SOM TRAP:
+        Suba o arquivo MP3/WAV em ./audio/novo-som.mp3, mude enabled: true em
+        CONFIG.tracks[0] e preencha title, artist e externalLink (opcional).
+        Se o arquivo não existir ou falhar, o motor cai automaticamente para
+        o beat sintetizado Dark Trap sem mostrar erro.
+     2) TRAVA REAL POR IP + @ DO INSTAGRAM (BACKEND NETLIFY FUNCTION):
+        Quando subir a função serverless, preencha:
+        CONFIG.security.apiUrl = '/.netlify/functions/trapmeter'
+     ========================================================================== */
+  var CONFIG = {
+    brandName: 'Central Matuê',
+    instagramHandle: '@centralmatueee',
+    instagramUrl: 'https://instagram.com/centralmatueee',
+    siteUrl: 'https://trapmeter.com.br',
+    siteDisplay: 'TRAPMETER.COM.BR',
+    security: {
+      apiUrl: '',               // <-- Preencha '/.netlify/functions/trapmeter' ao conectar o backend
+      maxAttempts: 3
+    },
+    golden: {
+      chance: 0.015,            // 1.5% de chance real por card
+      devMenuEnabled: true,     // Painel Admin protegido por senha (5 cliques no logo)
+      adminSigA: 823018037,
+      adminSigB: 975246079
+    },
+    tracks: [
+      {
+        id: 'novo-som',
+        enabled: false,         // <-- Troque para true quando subir seu novo som trap!
+        featured: true,
+        badge: 'NOVO SOM',
+        icon: '🎵',
+        title: 'Prévia Exclusiva',
+        artist: 'Central Matuê',
+        subtitle: 'Som oficial · Loop',
+        type: 'file',
+        src: './audio/novo-som.mp3',
+        externalLink: '',       // <-- Opcional: link do Spotify, YouTube ou Pré-save
+        volume: 0.82
+      },
+      {
+        id: 'dark-trap',
+        enabled: true,
+        featured: false,
+        icon: '🌑',
+        title: 'Dark Trap',
+        artist: 'Beat #1',
+        subtitle: '140 BPM · F menor · 808 com slide',
+        type: 'synth',
+        preset: 'dark',
+        bpm: 140
+      },
+      {
+        id: 'melodic-night',
+        enabled: true,
+        featured: false,
+        icon: '🌙',
+        title: 'Melodic Night',
+        artist: 'Beat #2',
+        subtitle: '135 BPM · D menor · Synth pluck melódico',
+        type: 'synth',
+        preset: 'melodic',
+        bpm: 135
+      },
+      {
+        id: 'rage-synth',
+        enabled: true,
+        featured: false,
+        icon: '⚡',
+        title: 'Rage Synth',
+        artist: 'Beat #3',
+        subtitle: '148 BPM · G# menor · Lead agressivo',
+        type: 'synth',
+        preset: 'rage',
+        bpm: 148
+      },
+      {
+        id: 'plug-chill',
+        enabled: true,
+        featured: false,
+        icon: '☁️',
+        title: 'Plug Chill',
+        artist: 'Beat #4',
+        subtitle: '128 BPM · C menor · Acordes suaves com bounce',
+        type: 'synth',
+        preset: 'plug',
+        bpm: 128
+      },
+      {
+        id: 'drill-br',
+        enabled: true,
+        featured: false,
+        icon: '🔥',
+        title: 'Drill BR',
+        artist: 'Beat #5',
+        subtitle: '142 BPM · E menor · Caixa sincopada e grave forte',
+        type: 'synth',
+        preset: 'drill',
+        bpm: 142
+      }
+    ]
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var activeTracks = CONFIG.tracks.filter(function (t) { return t.enabled; });
+  var featuredTrack = activeTracks.find(function (t) { return t.featured; }) || null;
+
+  /* ==========================================================================
+     STORAGE PROTEGIDO (LOCALSTORAGE + COOKIE + MEMÓRIA EM SANDBOX/IFRAME)
+     ========================================================================== */
+  var STORAGE_KEY = 'tm_sec_v5';
+  var MEM_STORE = {};
+
+  function storeGet(key) {
+    try {
+      var v = window.localStorage.getItem(key);
+      if (v !== null) return v;
+    } catch (e) {}
+    try {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)'));
+      if (m) return decodeURIComponent(m[1]);
+    } catch (e) {}
+    return MEM_STORE[key] !== undefined ? MEM_STORE[key] : null;
+  }
+
+  function storeSet(key, val) {
+    MEM_STORE[key] = String(val);
+    try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+    try {
+      var exp = new Date(Date.now() + 30 * 86400000).toUTCString();
+      document.cookie = key + '=' + encodeURIComponent(String(val)) + '; expires=' + exp + '; path=/; SameSite=Lax';
+    } catch (e) {}
+  }
+
+  function storeRemove(key) {
+    delete MEM_STORE[key];
+    try { window.localStorage.removeItem(key); } catch (e) {}
+    try { document.cookie = key + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; } catch (e) {}
+  }
+
+  /* ==========================================================================
+     ESTADO GLOBAL DA APLICAÇÃO
+     ========================================================================== */
+  var st = {
+    page: 1,
+    base: null,
+    previewBase: null,
+    score: 0,
+    stats: { aura: 0, postura: 0, marra: 0, carisma: 0 },
+    arch: '',
+    name: '',
+    ig: '',
+    gen: '',
+    vibe: 'MADRUGADA',
+    filter: 0,
+    k: 1,
+    fmt: 'story',
+    blob: null,
+    blobUrl: null,
+    stickers: [],
+    sel: -1,
+    cache: null,
+    challenge: null,
+    isGolden: false,
+    goldCode: null,
+    forceNextGold: false,
+    adminUnlocked: false,
+    adminUnlimited: false,
+    adminFailCount: 0,
+    adminLockUntil: 0,
+    isGenerating: false
+  };
+
+  /* ==========================================================================
+     UTILITÁRIOS MATEMÁTICOS, CLIPBOARD SEGURO E TOAST
+     ========================================================================== */
+  function clamp(v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+  function ct(v, c) { return (v - 128) * c + 128; }
+
+  function rnd(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function hash(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  /* Validação salted por duplo hash polinomial (sem expor a senha em texto puro) */
+  function pinHashA(pin) {
+    var str = 'CM!' + pin;
+    var h = 17;
+    for (var i = 0; i < str.length; i++) {
+      h = (h * 31 + str.charCodeAt(i)) % 1000000007;
+    }
+    return h;
+  }
+
+  function pinHashB(pin) {
+    var str = pin + '#';
+    var h = 29;
+    for (var i = 0; i < str.length; i++) {
+      h = (h * 37 + str.charCodeAt(i)) % 1000000009;
+    }
+    return h;
+  }
+
+  function verifyAdminPin(pin) {
+    var clean = String(pin || '').trim();
+    if (!clean) return false;
+    return pinHashA(clean) === CONFIG.golden.adminSigA && pinHashB(clean) === CONFIG.golden.adminSigB;
+  }
+
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  /* Cópia segura com execCommand('copy') compatível com iframes/sandbox */
+  function copyText(text, successMsg) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var copied = document.execCommand('copy');
+      ta.remove();
+      if (copied) {
+        toast(successMsg || 'Copiado!');
+        return true;
+      }
+    } catch (e) {}
+    toast('Copie manualmente: ' + text);
+    return false;
+  }
+
+  function openModal(id) {
+    var m = $(id);
+    if (!m) return;
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+
+  function closeModal(id) {
+    var m = $(id);
+    if (!m) return;
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+
+  /* ==========================================================================
+     NAVEGAÇÃO ENTRE AS 3 PÁGINAS SEPARADAS
+     ========================================================================== */
+  function goPage(num) {
+    st.page = num;
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('on');
+    var target = $('page-' + num);
+    if (target) target.classList.add('on');
+
+    var labels = {
+      1: 'Página 1 de 3 · Seus Dados',
+      2: 'Página 2 de 3 · Estúdio',
+      3: 'Página 3 de 3 · Resultado & Card'
+    };
+    $('pageLabel').textContent = labels[num] || '';
+
+    [1, 2, 3].forEach(function (d) {
+      var el = $('dot' + d);
+      if (!el) return;
+      if (d === num) {
+        el.className = 'h-1.5 w-8 rounded-full bg-gradient-to-r from-trappu to-trapcy shadow-[0_0_10px_#8b3dff] transition-all';
+      } else if (d < num) {
+        el.className = 'h-1.5 w-5 rounded-full bg-emerald-400 transition-all';
+      } else {
+        el.className = 'h-1.5 w-5 rounded-full bg-white/15 transition-all';
+      }
+    });
+
+    updateAttemptsUI();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { try { window.scrollTo(0, 0); } catch (err) {} }
+  }
+
+  /* ==========================================================================
+     SEGURANÇA ANTI-SPAM: MÁXIMO 3 CARDS (@ + APARELHO + PREPARADO PARA IP)
+     ========================================================================== */
+  function cleanIg(raw) {
+    return String(raw || '').trim().toLowerCase().replace(/^@+/, '').replace(/\s+/g, '');
+  }
+
+  function isValidIg(handle) {
+    return /^[a-z0-9._]{2,30}$/.test(handle);
+  }
+
+  function getLocalRecord() {
+    try {
+      var raw = storeGet(STORAGE_KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') {
+          if (!obj.igCounts || typeof obj.igCounts !== 'object') obj.igCounts = {};
+          return obj;
+        }
+      }
+    } catch (e) {}
+    return { deviceCount: 0, igCounts: {}, won: false, wonCode: null, wonIg: null };
+  }
+
+  function saveLocalRecord(rec) {
+    try { storeSet(STORAGE_KEY, JSON.stringify(rec)); } catch (e) {}
+  }
+
+  function getUsedAttempts(igHandle) {
+    var rec = getLocalRecord();
+    var byIg = igHandle && rec.igCounts[igHandle] ? rec.igCounts[igHandle] : 0;
+    return Math.max(rec.deviceCount || 0, byIg);
+  }
+
+  function generateGoldCode(score) {
+    var alpha = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var seed = hash((st.name || 'TRAP') + '|' + Date.now() + '|' + Math.random());
+    var r = rnd(seed);
+    var part = '';
+    for (var i = 0; i < 4; i++) part += alpha[Math.floor(r() * alpha.length)];
+    var scStr = (score < 10 ? '0' : '') + String(score);
+    return 'CM-GOLD-' + part + '-' + scStr;
+  }
+
+  function updateAttemptsUI() {
+    var ig = cleanIg($('ig') ? $('ig').value : st.ig);
+    var max = CONFIG.security.maxAttempts;
+
+    if (st.blobUrl) $('viewLastCardBtn').classList.remove('hidden');
+    else $('viewLastCardBtn').classList.add('hidden');
+
+    if (st.adminUnlimited) {
+      var goldCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-extrabold border border-amber-400/75 bg-amber-400/20 text-amber-200';
+      $('attemptsBadge').textContent = 'Admin · Ilimitado ∞';
+      $('attemptsBadge').className = goldCls;
+      $('studioAttempts').textContent = 'Admin · Ilimitado ∞';
+      $('studioAttempts').className = goldCls;
+      $('cardAttempts').textContent = 'Admin ∞';
+      $('cardAttempts').className = goldCls;
+
+      $('startLimitBox').classList.add('hidden');
+      $('studioLimitBox').classList.add('hidden');
+      $('mk').classList.remove('is-locked');
+      $('mk').textContent = st.forceNextGold ? 'Gerar Card Dourado (Admin) →' : 'Revelar nível e gerar card (Admin ∞) →';
+      return;
+    }
+
+    var used = Math.min(max, getUsedAttempts(ig));
+    var rem = Math.max(0, max - used);
+    var normalCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border border-white/15 bg-[#121222]/90 text-slate-200';
+    var warnCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border border-rose-500/70 bg-rose-500/15 text-rose-200';
+
+    $('attemptsBadge').textContent = 'Tentativas: ' + used + '/' + max;
+    $('attemptsBadge').className = rem === 0 ? warnCls : normalCls;
+
+    $('studioAttempts').textContent = rem > 0 ? ('Restam ' + rem + (rem === 1 ? ' card' : ' cards')) : 'Limite 3/3 atingido';
+    $('studioAttempts').className = rem === 0 ? warnCls : normalCls;
+
+    $('cardAttempts').textContent = used + '/' + max;
+    $('cardAttempts').className = rem === 0 ? warnCls : normalCls;
+
+    var blocked = rem <= 0 && !st.forceNextGold;
+    if (blocked) {
+      var msg = 'Limite de ' + max + ' cards atingido' + (ig ? ' para @' + ig : '') + ' neste aparelho. Você ainda pode baixar e compartilhar seu último card.';
+      $('startLimitBox').textContent = msg;
+      $('startLimitBox').classList.remove('hidden');
+      $('studioLimitBox').textContent = msg;
+      $('studioLimitBox').classList.remove('hidden');
+      $('mk').classList.add('is-locked');
+      $('mk').textContent = 'Limite de 3 cards atingido';
+    } else {
+      $('startLimitBox').classList.add('hidden');
+      $('studioLimitBox').classList.add('hidden');
+      $('mk').classList.remove('is-locked');
+      $('mk').textContent = st.forceNextGold
+        ? 'Gerar Card Dourado →'
+        : ('Revelar nível e gerar card (' + (used + 1) + '/' + max + ') →');
+    }
+  }
+
+  function authorizeCardGeneration() {
+    var ig = st.ig;
+    var max = CONFIG.security.maxAttempts;
+
+    // Modo Admin ilimitado (ativo após senha correta)
+    if (st.adminUnlimited) {
+      var adminGold = !!st.forceNextGold;
+      st.forceNextGold = false;
+      var adminCode = adminGold ? generateGoldCode(st.score) : null;
+      return Promise.resolve({ allowed: true, isGolden: adminGold, goldCode: adminCode });
+    }
+
+    // Modo Servidor Real (IP + @) quando CONFIG.security.apiUrl estiver preenchido
+    if (CONFIG.security.apiUrl) {
+      return fetch(CONFIG.security.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ig: ig, name: st.name, score: st.score })
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (!data || !data.allowed) {
+            return { allowed: false, message: (data && data.message) || 'Limite de 3 cards atingido.' };
+          }
+          var recApi = getLocalRecord();
+          recApi.deviceCount = Math.max(recApi.deviceCount || 0, data.attemptsUsed || 1);
+          recApi.igCounts[ig] = Math.max(recApi.igCounts[ig] || 0, data.attemptsUsed || 1);
+          if (data.isGolden) {
+            recApi.won = true;
+            recApi.wonCode = data.goldCode || '';
+            recApi.wonIg = ig;
+          }
+          saveLocalRecord(recApi);
+          return { allowed: true, isGolden: !!data.isGolden, goldCode: data.goldCode || null };
+        })
+        .catch(function () {
+          return { allowed: false, message: 'Não consegui validar no servidor. Tente novamente.' };
+        });
+    }
+
+    // Modo Local / Preview seguro
+    var rec = getLocalRecord();
+    var used = Math.max(rec.deviceCount || 0, rec.igCounts[ig] || 0);
+    if (used >= max && !st.forceNextGold) {
+      return Promise.resolve({
+        allowed: false,
+        message: 'Limite de ' + max + ' cards atingido para @' + ig + ' neste aparelho.'
+      });
+    }
+
+    var nextCount = Math.min(max, used + 1);
+    rec.deviceCount = Math.max(rec.deviceCount || 0, nextCount);
+    rec.igCounts[ig] = Math.max(rec.igCounts[ig] || 0, nextCount);
+
+    var isGolden = false;
+    var goldCode = null;
+    if (st.forceNextGold) {
+      isGolden = true;
+      st.forceNextGold = false;
+    } else if (!rec.won && Math.random() < CONFIG.golden.chance) {
+      isGolden = true;
+    }
+
+    if (isGolden) {
+      goldCode = generateGoldCode(st.score);
+      rec.won = true;
+      rec.wonCode = goldCode;
+      rec.wonIg = ig;
+    }
+
+    saveLocalRecord(rec);
+    return Promise.resolve({ allowed: true, isGolden: isGolden, goldCode: goldCode });
+  }
+
+  /* ==========================================================================
+     DESAFIO VIA URL (?desafio=NOME&score=XX)
+     ========================================================================== */
+  (function initChallenge() {
+    try {
+      var p = new URLSearchParams(window.location.search);
+      var who = (p.get('desafio') || '').trim().slice(0, 20);
+      var sc = parseInt(p.get('score'), 10);
+      if (who && !isNaN(sc) && sc >= 1 && sc <= 100) {
+        st.challenge = { name: who.toUpperCase(), score: sc };
+        $('chHomeTitle').textContent = '🔥 ' + st.challenge.name + ' tirou ' + sc + '% no TRAPMETER';
+        $('chHomeText').textContent = 'Consegue bater ' + sc + '%? Preencha abaixo, personalize sua foto e devolva o card.';
+        $('challengeHome').classList.remove('hidden');
+      }
+    } catch (e) {}
+  })();
+
+  /* ==========================================================================
+     MOTOR DE ÁUDIO HÍBRIDO COM ISOLAMENTO ABSOLUTO POR SESSÃO
+     - Inicia automaticamente ao carregar (e desbloqueia no 1º gesto na página)
+     - 5 beats trap completamente separados (ZERO sobreposição ao trocar)
+     - Brecha pronta em CONFIG.tracks[0] para arquivo MP3/WAV real
+     ========================================================================== */
+  var AUDIO = {
+    ctx: null,
+    noiseBuf: null,
+    reverbImp: null,
+    wsCurve: null,
+    wsHeavyCurve: null,
+
+    wantedOn: true,
+    unlocked: false,
+    playing: false,
+    idx: 0,
+
+    sessionId: 0,
+    bus: null,
+    comp: null,
+    rv: null,
+    rvGain: null,
+    ws: null,
+    wsHeavy: null,
+    activeNodes: [],
+
+    timer: null,
+    step: 0,
+    next: 0,
+    el: null,
+    fileFailed: {},
+
+    current: function () {
+      return activeTracks[this.idx] || activeTracks[0];
+    },
+
+    ensureCtx: function () {
+      if (!this.ctx) {
+        var C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return null;
+        this.ctx = new C();
+
+        // Ruído branco compartilhado (somente leitura)
+        var nb = this.ctx.createBuffer(1, this.ctx.sampleRate, this.ctx.sampleRate);
+        var nd = nb.getChannelData(0);
+        for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+        this.noiseBuf = nb;
+
+        // Resposta de impulso de reverb (somente leitura)
+        var rlen = Math.floor(this.ctx.sampleRate * 1.05);
+        var rb = this.ctx.createBuffer(2, rlen, this.ctx.sampleRate);
+        for (var ch = 0; ch < 2; ch++) {
+          var cd = rb.getChannelData(ch);
+          for (var j = 0; j < rlen; j++) cd[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / rlen, 3.2);
+        }
+        this.reverbImp = rb;
+
+        // Curvas de saturação 808
+        var k1 = new Float32Array(256);
+        var k2 = new Float32Array(256);
+        for (var m = 0; m < 256; m++) {
+          var x = m / 128 - 1;
+          k1[m] = Math.tanh(x * 3.1);
+          k2[m] = Math.tanh(x * 5.4);
+        }
+        this.wsCurve = k1;
+        this.wsHeavyCurve = k2;
+      }
+      return this.ctx;
+    },
+
+    trackNode: function (node, sid) {
+      if (sid !== this.sessionId) {
+        try { node.stop(0); } catch (e) {}
+        try { node.disconnect(); } catch (e) {}
+        return false;
+      }
+      var list = this.activeNodes;
+      list.push(node);
+      node.onended = function () {
+        var pos = list.indexOf(node);
+        if (pos >= 0) list.splice(pos, 1);
+        try { node.disconnect(); } catch (e) {}
+      };
+      return true;
+    },
+
+    /* Derruba 100% da sessão anterior: osciladores, buffers, master bus e reverb */
+    killSession: function () {
+      this.sessionId++;
+      this.playing = false;
+
+      if (this.timer) {
+        clearInterval(this.timer);
+        this.timer = null;
+      }
+
+      var nodes = this.activeNodes;
+      this.activeNodes = [];
+      for (var i = 0; i < nodes.length; i++) {
+        try { nodes[i].onended = null; } catch (e) {}
+        try { nodes[i].stop(0); } catch (e) {}
+        try { nodes[i].disconnect(); } catch (e) {}
+      }
+
+      if (this.bus) {
+        try {
+          this.bus.gain.cancelScheduledValues(0);
+          this.bus.gain.setValueAtTime(0, 0);
+          this.bus.disconnect();
+        } catch (e) {}
+        this.bus = null;
+      }
+      if (this.comp) { try { this.comp.disconnect(); } catch (e) {} this.comp = null; }
+      if (this.rv) { try { this.rv.disconnect(); } catch (e) {} this.rv = null; }
+      if (this.rvGain) { try { this.rvGain.disconnect(); } catch (e) {} this.rvGain = null; }
+      if (this.ws) { try { this.ws.disconnect(); } catch (e) {} this.ws = null; }
+      if (this.wsHeavy) { try { this.wsHeavy.disconnect(); } catch (e) {} this.wsHeavy = null; }
+
+      if (this.el) {
+        try { this.el.pause(); this.el.currentTime = 0; } catch (e) {}
+      }
+    },
+
+    createSessionBus: function () {
+      var c = this.ensureCtx();
+      if (!c) return false;
+
+      var comp = c.createDynamicsCompressor();
+      comp.threshold.value = -15;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.003;
+      comp.release.value = 0.14;
+      comp.connect(c.destination);
+      this.comp = comp;
+
+      var bus = c.createGain();
+      bus.gain.setValueAtTime(0.0001, c.currentTime);
+      bus.gain.linearRampToValueAtTime(0.48, c.currentTime + 0.06);
+      bus.connect(comp);
+      this.bus = bus;
+
+      var ws = c.createWaveShaper();
+      ws.curve = this.wsCurve;
+      ws.connect(bus);
+      this.ws = ws;
+
+      var wsH = c.createWaveShaper();
+      wsH.curve = this.wsHeavyCurve;
+      wsH.connect(bus);
+      this.wsHeavy = wsH;
+
+      var rv = c.createConvolver();
+      rv.buffer = this.reverbImp;
+      var rg = c.createGain();
+      rg.gain.value = 0.36;
+      rv.connect(rg);
+      rg.connect(bus);
+      this.rv = rv;
+      this.rvGain = rg;
+
+      return true;
+    },
+
+    start: function (fromAutoplay) {
+      var self = this;
+      this.wantedOn = true;
+      var tr = this.current();
+
+      this.killSession();
+      var sid = this.sessionId;
+      this.syncUI();
+
+      // Arquivo MP3/WAV real (brecha para o futuro novo som trap)
+      if (tr.type === 'file' && tr.src && !this.fileFailed[tr.id]) {
+        try {
+          if (!this.el) {
+            this.el = new Audio();
+            this.el.loop = true;
+            this.el.preload = 'auto';
+            this.el.playsInline = true;
+          }
+          if (this.el.getAttribute('data-src') !== tr.src) {
+            this.el.src = tr.src;
+            this.el.setAttribute('data-src', tr.src);
+          }
+          this.el.currentTime = 0;
+          this.el.volume = tr.volume !== undefined ? tr.volume : 0.82;
+          var p = this.el.play();
+          if (p && p.then) {
+            p.then(function () {
+              if (sid !== self.sessionId) return;
+              self.unlocked = true;
+              self.playing = true;
+              self.syncUI();
+            }).catch(function (err) {
+              if (sid !== self.sessionId) return;
+              if (fromAutoplay && err && err.name === 'NotAllowedError') {
+                self.unlocked = false;
+                self.playing = false;
+                self.syncUI();
+                return;
+              }
+              // Arquivo inexistente: fallback automático para Dark Trap
+              self.fileFailed[tr.id] = true;
+              var fb = activeTracks.findIndex(function (x) { return x.type === 'synth'; });
+              if (fb >= 0) {
+                self.idx = fb;
+                self.startSynth(activeTracks[fb], self.sessionId, fromAutoplay);
+              }
+            });
+          }
+          return;
+        } catch (e) {
+          this.fileFailed[tr.id] = true;
+        }
+      }
+
+      this.startSynth(tr, sid, fromAutoplay);
+    },
+
+    startSynth: function (tr, sid, fromAutoplay) {
+      var self = this;
+      try {
+        var c = this.ensureCtx();
+        if (!c) return;
+
+        var launch = function () {
+          if (sid !== self.sessionId || !self.wantedOn) return;
+          if (c.state !== 'running') {
+            self.unlocked = false;
+            self.playing = false;
+            self.syncUI();
+            return;
+          }
+          if (!self.createSessionBus()) return;
+          self.unlocked = true;
+          self.playing = true;
+          self.step = 0;
+          self.next = c.currentTime + 0.05;
+          var bpm = tr.bpm || 140;
+          var preset = tr.preset || 'dark';
+          self.timer = setInterval(function () {
+            self.tick(preset, bpm, sid);
+          }, 24);
+          self.syncUI();
+        };
+
+        if (c.state === 'running') {
+          launch();
+        } else {
+          var rp = c.resume();
+          if (rp && rp.then) {
+            rp.then(launch).catch(function () {
+              self.unlocked = false;
+              self.playing = false;
+              self.syncUI();
+            });
+          }
+          setTimeout(function () {
+            if (sid === self.sessionId && self.wantedOn && c.state !== 'running') {
+              self.unlocked = false;
+              self.playing = false;
+              self.syncUI();
+            }
+          }, fromAutoplay ? 160 : 280);
+        }
+      } catch (e) {}
+    },
+
+    stop: function () {
+      this.wantedOn = false;
+      this.killSession();
+      this.syncUI();
+    },
+
+    select: function (i, silentToast) {
+      if (i < 0 || i >= activeTracks.length) return;
+      this.idx = i;
+      this.wantedOn = true;
+      this.start(false);
+      if (!silentToast) toast('🔊 Beat ativo: ' + this.current().title);
+    },
+
+    unlockIfNeeded: function () {
+      if (!this.wantedOn) return;
+      if (this.playing && this.unlocked) return;
+      this.start(false);
+    },
+
+    syncUI: function () {
+      var isLive = this.wantedOn && this.playing;
+      document.body.classList.toggle('mute', !isLive);
+
+      var sndBtn = $('snd');
+      if (this.wantedOn) {
+        sndBtn.className = 'h-10 w-10 rounded-full border border-trappu bg-trappu/25 text-white shadow-[0_0_16px_rgba(139,61,255,0.5)] active:scale-95 transition flex items-center justify-center text-base font-bold shrink-0';
+      } else {
+        sndBtn.className = 'h-10 w-10 rounded-full border border-white/15 bg-white/5 text-slate-400 opacity-55 line-through active:scale-95 transition flex items-center justify-center text-base font-bold shrink-0';
+      }
+
+      var dot = $('liveDot');
+      dot.className = isLive
+        ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0 animate-pulse'
+        : (this.wantedOn ? 'w-2 h-2 rounded-full bg-amber-400 shrink-0' : 'w-2 h-2 rounded-full bg-slate-500 shrink-0');
+
+      $('trkLabel').textContent = this.current().title;
+      $('beatStatusMini').textContent = isLive
+        ? ('Tocando · ' + this.current().title)
+        : (this.wantedOn ? 'Toque para liberar o som' : 'Som mutado');
+
+      if (this.wantedOn && !this.unlocked) $('audioUnlockBar').classList.remove('hidden');
+      else $('audioUnlockBar').classList.add('hidden');
+
+      renderBeatsUI();
+    },
+
+    tick: function (preset, bpm, sid) {
+      if (!this.wantedOn || sid !== this.sessionId || !this.ctx || !this.bus) return;
+      var c = this.ctx;
+      var L = 60 / bpm / 4;
+      while (this.next < c.currentTime + 0.12) {
+        if (sid !== this.sessionId) return;
+        if (preset === 'melodic') this.playMelodic(this.step, this.next, L, sid);
+        else if (preset === 'rage') this.playRage(this.step, this.next, L, sid);
+        else if (preset === 'plug') this.playPlug(this.step, this.next, L, sid);
+        else if (preset === 'drill') this.playDrill(this.step, this.next, L, sid);
+        else this.playDark(this.step, this.next, L, sid);
+        this.next += L;
+        this.step++;
+      }
+    },
+
+    /* ---------------- PRIMITIVAS DE SÍNTESE ISOLADAS ---------------- */
+    kick: function (t, punch, sid) {
+      if (sid !== this.sessionId || !this.bus) return;
+      var c = this.ctx, o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(punch || 168, t);
+      o.frequency.exponentialRampToValueAtTime(42, t + 0.085);
+      g.gain.setValueAtTime(0.85, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+      o.connect(g); g.connect(this.bus);
+      if (!this.trackNode(o, sid)) return;
+      o.start(t); o.stop(t + 0.23);
+    },
+
+    bass808: function (f, t, dur, fromFreq, slideTo, slideAt, heavy, sid) {
+      if (sid !== this.sessionId || !this.bus) return;
+      var c = this.ctx, o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(fromFreq || f * 1.44, t);
+      o.frequency.exponentialRampToValueAtTime(f, t + 0.085);
+      if (slideTo && slideAt) {
+        o.frequency.setValueAtTime(f, t + slideAt);
+        o.frequency.exponentialRampToValueAtTime(slideTo, t + slideAt + 0.11);
+      }
+      g.gain.setValueAtTime(heavy ? 0.64 : 0.54, t);
+      g.gain.setValueAtTime(heavy ? 0.58 : 0.50, t + dur * 0.68);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g);
+      g.connect(heavy ? this.wsHeavy : this.ws);
+      if (!this.trackNode(o, sid)) return;
+      o.start(t); o.stop(t + dur + 0.02);
+    },
+
+    noiseHit: function (t, type, f, v, dec, wet, sid) {
+      if (sid !== this.sessionId || !this.bus) return;
+      var c = this.ctx, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = this.noiseBuf;
+      fl.type = type; fl.frequency.value = f;
+      g.gain.setValueAtTime(v, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dec);
+      s.connect(fl); fl.connect(g); g.connect(this.bus);
+      if (wet && this.rv) {
+        var w = c.createGain(); w.gain.value = wet;
+        g.connect(w); w.connect(this.rv);
+      }
+      if (!this.trackNode(s, sid)) return;
+      s.start(t); s.stop(t + dec + 0.02);
+    },
+
+    pad: function (freqs, t, dur, cutoff, vol, sid) {
+      if (sid !== this.sessionId || !this.bus) return;
+      var c = this.ctx;
+      for (var i = 0; i < freqs.length; i++) {
+        var ds = [-7, 7];
+        for (var d = 0; d < ds.length; d++) {
+          var o = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter();
+          o.type = 'sawtooth'; o.frequency.value = freqs[i]; o.detune.value = ds[d];
+          fl.type = 'lowpass'; fl.frequency.value = cutoff || 640;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(vol || 0.028, t + 0.32);
+          g.gain.linearRampToValueAtTime(0.0001, t + dur);
+          o.connect(fl); fl.connect(g); g.connect(this.bus);
+          if (!this.trackNode(o, sid)) return;
+          o.start(t); o.stop(t + dur + 0.04);
+        }
+      }
+    },
+
+    lead: function (f, t, dur, type, cutoff, vol, sid) {
+      if (sid !== this.sessionId || !this.bus) return;
+      var c = this.ctx, o = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain();
+      o.type = type || 'sawtooth'; o.frequency.value = f;
+      fl.type = 'lowpass';
+      fl.frequency.setValueAtTime(cutoff || 1900, t);
+      fl.frequency.exponentialRampToValueAtTime(360, t + dur);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(vol || 0.095, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(fl); fl.connect(g); g.connect(this.bus);
+      if (this.rv) {
+        var w = c.createGain(); w.gain.value = 0.45;
+        g.connect(w); w.connect(this.rv);
+      }
+      if (!this.trackNode(o, sid)) return;
+      o.start(t); o.stop(t + dur + 0.04);
+    },
+
+    /* 1) Dark Trap (140 BPM · F menor · 808 com slide) */
+    playDark: function (n, t, Ls, sid) {
+      var bar = Math.floor(n / 16) % 4, s = n % 16;
+      var F = 43.65, Ab = 51.91, Db = 34.65, Eb = 38.89;
+      var P = [
+        [[0, F, 6], [7, F, 2], [10, Ab, 4], [14, F, 2]],
+        [[0, Db, 6], [7, Db, 2], [10, F, 4], [13, Ab, 3]],
+        [[0, Ab, 6], [6, Ab, 2], [10, Eb, 4], [14, Eb, 2]],
+        [[0, Eb, 5], [5, Eb, 2], [10, F, 3], [13, Ab, 3]]
+      ];
+      for (var i = 0; i < P[bar].length; i++) {
+        var it = P[bar][i];
+        if (it[0] === s) {
+          var pv = i ? P[bar][i - 1][1] : 0;
+          this.bass808(it[1], t, Ls * it[2], pv && pv !== it[1] ? pv : 0, 0, 0, false, sid);
+          if (i % 2 === 0) this.kick(t, 168, sid);
+        }
+      }
+      var chords = [[174.6, 207.7, 261.6], [138.6, 174.6, 207.7], [207.7, 261.6, 311.1], [155.6, 196, 233.1]];
+      var M = [[[0, 174.6], [3, 207.7], [6, 261.6]], [[0, 138.6], [3, 174.6], [6, 207.7]], [[0, 207.7], [4, 261.6], [7, 311.1]], [[0, 155.6], [3, 196], [10, 233.1]]];
+      if (s === 0) this.pad(chords[bar], t, Ls * 16.2, 620, 0.028, sid);
+      for (var m = 0; m < M[bar].length; m++) {
+        if (M[bar][m][0] === s) this.lead(M[bar][m][1], t, 0.54, 'sawtooth', 1420, 0.082, sid);
+      }
+      if (s === 8) {
+        this.noiseHit(t, 'bandpass', 1700, 0.55, 0.18, 0.45, sid);
+        this.noiseHit(t, 'highpass', 5000, 0.22, 0.10, 0.28, sid);
+      }
+      var skip = bar % 2 === 0 && (s === 2 || s === 11);
+      if (!skip) this.noiseHit(t, 'highpass', 8500, s % 4 === 0 ? 0.20 : 0.11, 0.036, 0, sid);
+      if ((bar === 1 || bar === 3) && s === 13) {
+        this.noiseHit(t + Ls / 3, 'highpass', 9200, 0.10, 0.026, 0, sid);
+        this.noiseHit(t + Ls * 2 / 3, 'highpass', 9200, 0.10, 0.026, 0, sid);
+      }
+    },
+
+    /* 2) Melodic Night (135 BPM · D menor · Synth pluck melódico) */
+    playMelodic: function (n, t, Ls, sid) {
+      var bar = Math.floor(n / 16) % 4, s = n % 16;
+      var bassSeq = [
+        [[0, 36.71, 7], [10, 43.65, 4], [14, 36.71, 2]],
+        [[0, 58.27, 6], [8, 58.27, 2], [10, 55.00, 4]],
+        [[0, 48.99, 7], [10, 55.00, 4], [14, 48.99, 2]],
+        [[0, 43.65, 6], [10, 55.00, 4], [13, 65.41, 3]]
+      ];
+      for (var i = 0; i < bassSeq[bar].length; i++) {
+        var b = bassSeq[bar][i];
+        if (b[0] === s) {
+          var pv = i ? bassSeq[bar][i - 1][1] : 0;
+          this.bass808(b[1], t, Ls * b[2], pv && pv !== b[1] ? pv : 0, 0, 0, false, sid);
+          if (i === 0 || b[0] === 10) this.kick(t, 155, sid);
+        }
+      }
+      var chords = [[146.83, 174.61, 220], [116.54, 146.83, 174.61], [130.81, 164.81, 196], [110, 130.81, 164.81]];
+      if (s === 0) this.pad(chords[bar], t, Ls * 16.1, 820, 0.032, sid);
+      var arp = [
+        [[0, 587.33], [3, 698.46], [6, 880], [10, 698.46], [13, 523.25]],
+        [[0, 466.16], [3, 587.33], [6, 698.46], [10, 587.33], [14, 523.25]],
+        [[0, 523.25], [3, 659.25], [6, 783.99], [10, 659.25], [13, 587.33]],
+        [[0, 440], [3, 523.25], [6, 659.25], [10, 587.33], [14, 523.25]]
+      ];
+      for (var a = 0; a < arp[bar].length; a++) {
+        if (arp[bar][a][0] === s) this.lead(arp[bar][a][1], t, 0.52, 'triangle', 2700, 0.11, sid);
+      }
+      if (s === 8) {
+        this.noiseHit(t, 'bandpass', 1550, 0.48, 0.18, 0.50, sid);
+        this.noiseHit(t + 0.015, 'bandpass', 1900, 0.24, 0.06, 0.30, sid);
+      }
+      if (s % 2 === 0) this.noiseHit(t, 'highpass', 9000, s % 4 === 0 ? 0.17 : 0.09, 0.035, 0, sid);
+      if ((bar === 1 && s === 11) || (bar === 3 && s === 14)) {
+        for (var k = 1; k <= 3; k++) this.noiseHit(t + Ls * k / 4, 'highpass', 9600, 0.09, 0.024, 0, sid);
+      }
+    },
+
+    /* 3) Rage Synth (148 BPM · G# menor · Lead agressivo) */
+    playRage: function (n, t, Ls, sid) {
+      var bar = Math.floor(n / 16) % 4, s = n % 16;
+      var roots = [51.91, 41.20, 46.25, 38.89];
+      var chords = [[207.65, 246.94, 311.13], [164.81, 207.65, 246.94], [185.00, 220.00, 277.18], [155.56, 185.00, 233.08]];
+      if (s === 0 || s === 6 || s === 10) {
+        this.kick(t, 192, sid);
+        this.bass808(roots[bar], t, Ls * (s === 0 ? 5.5 : 3.5), roots[bar] * 1.45, 0, 0, true, sid);
+      }
+      if (s === 0 || s === 8) {
+        for (var c = 0; c < chords[bar].length; c++) {
+          this.lead(chords[bar][c], t, Ls * 7.2, 'sawtooth', 3000, 0.056, sid);
+        }
+      }
+      if (s === 3 || s === 11 || s === 14) {
+        this.lead(chords[bar][2] * 2, t, Ls * 2.4, 'square', 2300, 0.055, sid);
+      }
+      if (s === 8) {
+        this.noiseHit(t, 'bandpass', 2100, 0.62, 0.16, 0.32, sid);
+        this.noiseHit(t, 'highpass', 5500, 0.28, 0.09, 0.22, sid);
+      }
+      this.noiseHit(t, 'highpass', 9500, s % 2 === 0 ? 0.17 : 0.09, 0.028, 0, sid);
+    },
+
+    /* 4) Plug Chill (128 BPM · C menor · Acordes suaves com bounce) */
+    playPlug: function (n, t, Ls, sid) {
+      var bar = Math.floor(n / 16) % 4, s = n % 16;
+      var chords = [
+        [261.63, 311.13, 392.00, 466.16],
+        [207.65, 261.63, 311.13, 392.00],
+        [233.08, 293.66, 349.23, 440.00],
+        [196.00, 233.08, 293.66, 349.23]
+      ];
+      var roots = [65.41, 51.91, 58.27, 49.00];
+      if (s === 0 || s === 6) {
+        for (var i = 0; i < chords[bar].length; i++) {
+          this.lead(chords[bar][i], t + i * 0.018, Ls * 6.0, 'sine', 1650, 0.055, sid);
+        }
+      }
+      if (s === 0 || s === 10 || (bar % 2 === 1 && s === 14)) {
+        this.bass808(roots[bar], t, Ls * 4.6, roots[bar] * 1.18, 0, 0, false, sid);
+        if (s === 0 || s === 10) this.kick(t, 132, sid);
+      }
+      if (s === 8) this.noiseHit(t, 'bandpass', 1380, 0.38, 0.13, 0.42, sid);
+      if (s % 4 === 2 || s === 15) this.noiseHit(t, 'highpass', 8200, 0.14, 0.045, 0, sid);
+      if (s % 2 === 0) this.noiseHit(t, 'highpass', 10200, 0.08, 0.025, 0, sid);
+    },
+
+    /* 5) Drill BR (142 BPM · E menor · Caixa sincopada e grave forte) */
+    playDrill: function (n, t, Ls, sid) {
+      var bar = Math.floor(n / 16) % 4, s = n % 16;
+      var E = 41.20, C = 32.70, B = 61.74, G = 49.00;
+      if (bar === 0) {
+        if (s === 0) { this.kick(t, 182, sid); this.bass808(E, t, Ls * 5.4, 0, 0, 0, true, sid); }
+        if (s === 6) this.bass808(E, t, Ls * 3.8, E, E * 2, Ls * 1.3, true, sid);
+        if (s === 12) this.bass808(G, t, Ls * 3.8, G, G * 2, Ls * 1.2, true, sid);
+      } else if (bar === 1) {
+        if (s === 0) { this.kick(t, 182, sid); this.bass808(C, t, Ls * 6.0, 0, 0, 0, true, sid); }
+        if (s === 9) { this.kick(t, 175, sid); this.bass808(E * 2, t, Ls * 3.5, E * 2, B * 2, Ls * 1.1, true, sid); }
+        if (s === 13) this.bass808(E, t, Ls * 2.8, 0, 0, 0, true, sid);
+      } else if (bar === 2) {
+        if (s === 0) { this.kick(t, 182, sid); this.bass808(E, t, Ls * 5.4, 0, 0, 0, true, sid); }
+        if (s === 6) this.bass808(G, t, Ls * 4.0, G, B * 2, Ls * 1.4, true, sid);
+        if (s === 11) this.bass808(B, t, Ls * 4.2, B, E * 2, Ls * 1.3, true, sid);
+      } else {
+        if (s === 0) { this.kick(t, 182, sid); this.bass808(C, t, Ls * 5.0, 0, 0, 0, true, sid); }
+        if (s === 8) this.bass808(B, t, Ls * 3.6, B, B * 2, Ls * 1.1, true, sid);
+        if (s === 12) this.bass808(G, t, Ls * 3.6, G, E, Ls * 1.1, true, sid);
+      }
+      if (s === 0) this.pad([[164.81, 196.00, 246.94], [130.81, 164.81, 196.00], [164.81, 196.00, 246.94], [123.47, 146.83, 196.00]][bar], t, Ls * 16.0, 520, 0.025, sid);
+      if (s === 8 || (bar % 2 === 0 && s === 14) || (bar % 2 === 1 && s === 11)) {
+        this.noiseHit(t, 'bandpass', 1950, 0.58, 0.14, 0.40, sid);
+        this.noiseHit(t, 'highpass', 4800, 0.22, 0.08, 0.22, sid);
+      }
+      if ([0, 3, 6, 8, 11, 14].indexOf(s) >= 0) {
+        this.noiseHit(t, 'highpass', 9200, s === 0 || s === 8 ? 0.20 : 0.13, 0.034, 0, sid);
+      }
+      if (s === 15) this.noiseHit(t + Ls / 2, 'highpass', 9800, 0.12, 0.024, 0, sid);
+    },
+
+    /* ---------------- SFX REVELAÇÃO & FANFARRA DOURADA ---------------- */
+    sfxReveal: function (score) {
+      if (!this.wantedOn) return;
+      try {
+        var c = this.ensureCtx();
+        if (!c || c.state !== 'running') return;
+        var t = c.currentTime;
+        var notes = score > 70 ? [523.25, 659.25, 783.99, 1046.5] : [440, 523.25, 659.25];
+        for (var i = 0; i < notes.length; i++) {
+          var o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle'; o.frequency.value = notes[i];
+          var s0 = t + i * 0.06;
+          g.gain.setValueAtTime(0.001, s0);
+          g.gain.linearRampToValueAtTime(0.13, s0 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, s0 + 0.42);
+          o.connect(g); g.connect(c.destination);
+          o.start(s0); o.stop(s0 + 0.46);
+        }
+      } catch (e) {}
+    },
+
+    sfxGoldWin: function () {
+      try {
+        var c = this.ensureCtx();
+        if (!c) return;
+        if (c.state === 'suspended') c.resume();
+        var t = c.currentTime;
+        var fanfare = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+        for (var i = 0; i < fanfare.length; i++) {
+          var o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle'; o2.type = 'sine';
+          o.frequency.value = fanfare[i]; o2.frequency.value = fanfare[i] * 1.5;
+          var s0 = t + i * 0.085;
+          g.gain.setValueAtTime(0.001, s0);
+          g.gain.linearRampToValueAtTime(0.16, s0 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, s0 + 0.85);
+          o.connect(g); o2.connect(g); g.connect(c.destination);
+          o.start(s0); o2.start(s0); o.stop(s0 + 0.9); o2.stop(s0 + 0.9);
+        }
+      } catch (e) {}
+    }
+  };
+
+  /* Renderiza os 5 beats (+ novo som se ativo) na Página 1 e no Modal */
+  function renderBeatsUI() {
+    var carousel = $('beatCarousel');
+    var modalList = $('trackList');
+    if (carousel) carousel.innerHTML = '';
+    if (modalList) modalList.innerHTML = '';
+
+    for (var i = 0; i < activeTracks.length; i++) {
+      (function (idx) {
+        var tr = activeTracks[idx];
+        var isCur = idx === AUDIO.idx;
+        var isLive = isCur && AUDIO.wantedOn && AUDIO.playing;
+
+        if (carousel) {
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = isCur
+            ? 'shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border border-trappu bg-gradient-to-br from-trappu/35 to-trapbl/25 text-white text-xs font-bold shadow-[0_0_16px_rgba(139,61,255,0.35)] active:scale-95 transition whitespace-nowrap'
+            : 'shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border border-white/10 bg-[#0d0d1a]/90 text-slate-300 hover:border-white/25 text-xs font-bold active:scale-95 transition whitespace-nowrap';
+          chip.textContent = (tr.icon || '🎛️') + ' ' + tr.title;
+          chip.addEventListener('click', function () { AUDIO.select(idx); });
+          carousel.appendChild(chip);
+        }
+
+        if (modalList) {
+          var item = document.createElement('button');
+          item.type = 'button';
+          item.className = isCur
+            ? 'w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border border-trappu bg-trappu/25 active:scale-[0.98] transition'
+            : 'w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border border-white/10 bg-[#090914] hover:border-white/25 active:scale-[0.98] transition';
+          item.innerHTML =
+            '<span class="text-xl shrink-0">' + (tr.icon || '🎛️') + '</span>' +
+            '<span class="min-w-0 flex-1">' +
+              '<span class="flex items-center gap-1.5 text-sm font-extrabold text-white">' +
+                tr.title +
+                (tr.badge ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-display uppercase bg-gradient-to-r from-trappu to-pink-500 text-white">' + tr.badge + '</span>' : '') +
+              '</span>' +
+              '<span class="block text-[11px] text-slate-400 mt-0.5">' + (tr.subtitle || tr.artist) + '</span>' +
+            '</span>' +
+            '<span class="font-display text-[10px] uppercase ' + (isLive ? 'text-emerald-300' : 'text-slate-400') + '">' +
+              (isLive ? 'TOCANDO' : 'TOCAR') +
+            '</span>';
+          item.addEventListener('click', function () {
+            AUDIO.select(idx);
+            closeModal('trackModal');
+          });
+          modalList.appendChild(item);
+        }
+      })(i);
+    }
+  }
+
+  /* Desbloqueio automático no 1º gesto em qualquer ponto da página (se o usuário não mutou) */
+  function onAnyFirstGesture(e) {
+    if (!AUDIO.wantedOn) return;
+    if (e && e.target && e.target.closest && e.target.closest('#snd')) return;
+    AUDIO.unlockIfNeeded();
+  }
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, onAnyFirstGesture, { passive: true, capture: true });
+  });
+
+  $('audioUnlockBar').addEventListener('click', function () { AUDIO.start(false); });
+  $('snd').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (AUDIO.wantedOn) AUDIO.stop();
+    else AUDIO.start(false);
+  });
+
+  $('openTracks').addEventListener('click', function () { renderBeatsUI(); openModal('trackModal'); });
+  $('closeTracks').addEventListener('click', function () { closeModal('trackModal'); });
+  $('trackModal').addEventListener('click', function (e) { if (e.target === $('trackModal')) closeModal('trackModal'); });
+
+  $('openPrivacy').addEventListener('click', function () { openModal('privacyModal'); });
+  $('closePrivacy').addEventListener('click', function () { closeModal('privacyModal'); });
+  $('privacyModal').addEventListener('click', function (e) { if (e.target === $('privacyModal')) closeModal('privacyModal'); });
+
+  /* ==========================================================================
+     PROMO DO FUTURO NOVO SOM TRAP & LINKS DA CENTRAL MATUÊ
+     ========================================================================== */
+  (function initPromo() {
+    $('igFollow').href = CONFIG.instagramUrl;
+    $('igFollow').textContent = 'Seguir ' + CONFIG.instagramHandle + ' ↗';
+
+    if (featuredTrack) {
+      $('promoBadge').textContent = featuredTrack.badge || 'NOVO SOM';
+      $('promoTitle').textContent = featuredTrack.title;
+      $('promoArtist').textContent = featuredTrack.artist;
+      $('promoHome').classList.remove('hidden');
+      $('promoPlay').addEventListener('click', function () {
+        var idx = activeTracks.findIndex(function (t) { return t.id === featuredTrack.id; });
+        if (idx >= 0) AUDIO.select(idx);
+      });
+
+      if (featuredTrack.externalLink) {
+        $('promoCardBadge').textContent = featuredTrack.badge || 'OUÇA AGORA';
+        $('promoCardTitle').textContent = featuredTrack.title;
+        $('promoCardArtist').textContent = featuredTrack.artist;
+        $('promoCardLink').href = featuredTrack.externalLink;
+        $('promoCard').classList.remove('hidden');
+      }
+    }
+  })();
+
+  /* ==========================================================================
+     PAINEL ADMIN PROTEGIDO POR SENHA (5 CLIQUES RÁPIDOS NO LOGO TRAPMETER)
+     ========================================================================== */
+  function syncDevModal() {
+    if (st.adminUnlocked) {
+      $('devAuthBox').classList.add('hidden');
+      $('devControlsBox').classList.remove('hidden');
+      $('devToggleUnlimited').textContent = st.adminUnlimited
+        ? 'Modo ilimitado: ATIVO (∞)'
+        : 'Modo ilimitado: DESATIVADO (3/3)';
+      $('devStatusTxt').textContent = st.adminUnlimited
+        ? 'Acesso Admin liberado · Geração ilimitada (∞) ativa nesta sessão.'
+        : 'Acesso Admin liberado · Testando com limite normal de 3 cards.';
+    } else {
+      $('devAuthBox').classList.remove('hidden');
+      $('devControlsBox').classList.add('hidden');
+      $('devPin').value = '';
+      $('devErr').textContent = '';
+    }
+  }
+
+  function tryUnlockAdmin() {
+    var now = Date.now();
+    if (now < st.adminLockUntil) {
+      var secs = Math.ceil((st.adminLockUntil - now) / 1000);
+      $('devErr').textContent = 'Muitas tentativas erradas. Aguarde ' + secs + 's.';
+      return;
+    }
+    var pin = $('devPin').value.trim();
+    if (!pin) {
+      $('devErr').textContent = 'Digite a senha numérica.';
+      return;
+    }
+    if (verifyAdminPin(pin)) {
+      st.adminUnlocked = true;
+      st.adminUnlimited = true;
+      st.adminFailCount = 0;
+      $('devPin').value = '';
+      $('devErr').textContent = '';
+      syncDevModal();
+      updateAttemptsUI();
+      toast('🔐 Painel Admin liberado · Modo ilimitado ativo (∞)');
+    } else {
+      st.adminFailCount++;
+      $('devPin').value = '';
+      if (st.adminFailCount >= 5) {
+        st.adminFailCount = 0;
+        st.adminLockUntil = Date.now() + 15000;
+        $('devErr').textContent = '5 erros seguidos. Bloqueado por 15 segundos.';
+      } else {
+        $('devErr').textContent = 'Senha incorreta (' + st.adminFailCount + '/5).';
+      }
+    }
+  }
+
+  var logoClicks = 0, logoClickTimer = null;
+  $('logoHome').addEventListener('click', function () {
+    logoClicks++;
+    clearTimeout(logoClickTimer);
+    logoClickTimer = setTimeout(function () { logoClicks = 0; }, 1400);
+    if (CONFIG.golden.devMenuEnabled && logoClicks >= 5) {
+      logoClicks = 0;
+      syncDevModal();
+      openModal('devModal');
+      if (!st.adminUnlocked) {
+        setTimeout(function () { try { $('devPin').focus(); } catch (e) {} }, 120);
+      }
+      return;
+    }
+    goPage(1);
+  });
+
+  $('devPin').addEventListener('input', function () { $('devErr').textContent = ''; });
+  $('devPin').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryUnlockAdmin(); } });
+  $('devUnlock').addEventListener('click', tryUnlockAdmin);
+  $('closeDev').addEventListener('click', function () { closeModal('devModal'); });
+  $('devModal').addEventListener('click', function (e) { if (e.target === $('devModal')) closeModal('devModal'); });
+
+  $('devToggleUnlimited').addEventListener('click', function () {
+    if (!st.adminUnlocked) return;
+    st.adminUnlimited = !st.adminUnlimited;
+    syncDevModal();
+    updateAttemptsUI();
+    toast(st.adminUnlimited ? 'Modo ilimitado (∞) ativado' : 'Limite normal (3/3) ativado');
+  });
+
+  $('devForceGold').addEventListener('click', function () {
+    if (!st.adminUnlocked) return;
+    st.forceNextGold = true;
+    closeModal('devModal');
+    updateAttemptsUI();
+    toast('🏆 Próximo card gerado será DOURADO!');
+  });
+
+  $('devResetLimit').addEventListener('click', function () {
+    if (!st.adminUnlocked) return;
+    storeRemove(STORAGE_KEY);
+    st.forceNextGold = false;
+    closeModal('devModal');
+    updateAttemptsUI();
+    toast('♻️ Limite local resetado para 0/3');
+  });
+
+  $('devLock').addEventListener('click', function () {
+    st.adminUnlocked = false;
+    st.adminUnlimited = false;
+    st.forceNextGold = false;
+    syncDevModal();
+    updateAttemptsUI();
+    closeModal('devModal');
+    toast('🔒 Painel Admin bloqueado');
+  });
+
+  /* ==========================================================================
+     PÁGINA 1: FORMULÁRIO, UPLOAD DE FOTO E FOTO DEMO (ZERO BASE64)
+     ========================================================================== */
+  $('name').addEventListener('input', function () {
+    $('name').classList.remove('border-rose-500');
+    $('err').textContent = '';
+  });
+  $('ig').addEventListener('input', function () {
+    $('ig').classList.remove('border-rose-500');
+    $('err').textContent = '';
+    updateAttemptsUI();
+  });
+
+  var vibeBtns = $('vibeGrid').querySelectorAll('.vibe-btn');
+  for (var vi = 0; vi < vibeBtns.length; vi++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        st.vibe = btn.getAttribute('data-vibe');
+        for (var j = 0; j < vibeBtns.length; j++) {
+          vibeBtns[j].className = 'vibe-btn min-h-[46px] px-3 py-2.5 rounded-2xl border border-white/10 bg-[#080812] text-slate-300 text-xs sm:text-sm font-bold hover:border-white/25 active:scale-95 transition';
+        }
+        btn.className = 'vibe-btn min-h-[46px] px-3 py-2.5 rounded-2xl border border-trappu bg-gradient-to-br from-trappu/30 to-trapbl/20 text-white text-xs sm:text-sm font-bold shadow-[0_0_16px_rgba(139,61,255,0.28)] active:scale-95 transition';
+      });
+    })(vibeBtns[vi]);
+  }
+
+  var genBtns = $('genGrid').querySelectorAll('.gen-btn');
+  for (var gi = 0; gi < genBtns.length; gi++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        st.gen = btn.getAttribute('data-gen');
+        for (var j = 0; j < genBtns.length; j++) {
+          genBtns[j].className = 'gen-btn min-h-[44px] px-2.5 py-2 rounded-2xl border border-white/10 bg-[#080812] text-slate-300 text-xs font-bold hover:border-white/25 active:scale-95 transition';
+        }
+        btn.className = 'gen-btn min-h-[44px] px-2.5 py-2 rounded-2xl border border-trappu bg-gradient-to-br from-trappu/30 to-trapbl/20 text-white text-xs font-bold active:scale-95 transition';
+      });
+    })(genBtns[gi]);
+  }
+
+  function setCanvasAsPhoto(fullCanvas) {
+    st.base = fullCanvas;
+
+    var pm = 540;
+    var ps = Math.min(1, pm / Math.max(fullCanvas.width, fullCanvas.height));
+    var pc = document.createElement('canvas');
+    pc.width = Math.round(fullCanvas.width * ps);
+    pc.height = Math.round(fullCanvas.height * ps);
+    pc.getContext('2d').drawImage(fullCanvas, 0, 0, pc.width, pc.height);
+    st.previewBase = pc;
+    st.cache = null;
+
+    var drop = $('drop');
+    drop.classList.remove('border-rose-500');
+    drop.innerHTML = '';
+    var thumb = document.createElement('canvas');
+    thumb.width = pc.width;
+    thumb.height = pc.height;
+    thumb.className = 'w-full max-h-[240px] object-cover rounded-xl block';
+    thumb.getContext('2d').drawImage(pc, 0, 0);
+    drop.appendChild(thumb);
+  }
+
+  function handleImageFile(f) {
+    $('err').textContent = '';
+    if (!f) return;
+    if (['image/jpeg', 'image/png', 'image/webp'].indexOf(f.type) < 0) {
+      $('err').textContent = 'Formato inválido. Envie JPG, PNG ou WEBP.';
+      toast('Use JPG, PNG ou WEBP');
+      return;
+    }
+    if (f.size > 15 * 1024 * 1024) {
+      $('err').textContent = 'Imagem muito grande (máximo 15 MB).';
+      toast('Imagem acima de 15 MB');
+      return;
+    }
+    var url = URL.createObjectURL(f);
+    var im = new Image();
+    im.onload = function () {
+      var m = 1080;
+      var s = Math.min(1, m / Math.max(im.width, im.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(im.width * s);
+      c.height = Math.round(im.height * s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      setCanvasAsPhoto(c);
+      URL.revokeObjectURL(url);
+      toast('Foto carregada!');
+    };
+    im.onerror = function () {
+      $('err').textContent = 'Não consegui abrir essa imagem. Tente outra.';
+      URL.revokeObjectURL(url);
+    };
+    im.src = url;
+  }
+
+  $('drop').addEventListener('click', function () { $('file').click(); });
+  $('drop').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+  $('file').addEventListener('change', function (e) { handleImageFile(e.target.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.add('border-white', 'bg-trappu/20'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.remove('border-white', 'bg-trappu/20'); });
+  });
+  $('drop').addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+  });
+
+  /* Gera foto streetwear estilizada no canvas para testar tudo em 1 clique */
+  $('useDemo').addEventListener('click', function () {
+    var W = 900, H = 960;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#170a38');
+    g.addColorStop(0.55, '#090916');
+    g.addColorStop(1, '#082154');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    var rg = ctx.createRadialGradient(450, 390, 30, 450, 390, 430);
+    rg.addColorStop(0, 'rgba(139,61,255,0.82)');
+    rg.addColorStop(0.55, 'rgba(47,107,255,0.28)');
+    rg.addColorStop(1, 'transparent');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+    // Grade perspectiva synthwave
+    ctx.strokeStyle = 'rgba(0,212,255,0.22)';
+    ctx.lineWidth = 2;
+    for (var y = 580; y <= H; y += 46) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    for (var i = -6; i <= 6; i++) {
+      ctx.beginPath(); ctx.moveTo(W / 2 + i * 44, 580); ctx.lineTo(W / 2 + i * 195, H); ctx.stroke();
+    }
+
+    // Silhueta streetwear
+    ctx.save();
+    ctx.shadowColor = '#8b3dff'; ctx.shadowBlur = 42;
+    ctx.fillStyle = '#090912';
+    ctx.beginPath(); ctx.arc(450, 380, 158, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(150, H);
+    ctx.quadraticCurveTo(190, 635, 330, 580);
+    ctx.lineTo(570, 580);
+    ctx.quadraticCurveTo(710, 635, 750, H);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    // Óculos visor neon
+    var visor = ctx.createLinearGradient(325, 345, 575, 405);
+    visor.addColorStop(0, '#8b3dff');
+    visor.addColorStop(0.5, '#00d4ff');
+    visor.addColorStop(1, '#2f6bff');
+    ctx.save();
+    ctx.shadowColor = '#00d4ff'; ctx.shadowBlur = 28;
+    rr(ctx, 326, 346, 248, 62, 28);
+    ctx.fillStyle = visor; ctx.fill();
+    ctx.restore();
+
+    // Corrente cromada
+    ctx.save();
+    ctx.strokeStyle = '#eef2ff'; ctx.lineWidth = 11;
+    ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(450, 540, 118, 0.24, Math.PI - 0.24); ctx.stroke();
+    ctx.restore();
+
+    setCanvasAsPhoto(c);
+    if (!$('name').value.trim()) $('name').value = 'Reverso';
+    if (!$('ig').value.trim()) $('ig').value = 'centralmatueee';
+    $('err').textContent = '';
+    updateAttemptsUI();
+    toast('⚡ Foto demo carregada! Clique em Personalizar.');
+  });
+
+  $('goToStudio').addEventListener('click', function () {
+    var name = $('name').value.trim();
+    var ig = cleanIg($('ig').value);
+    $('err').textContent = '';
+
+    if (!name) {
+      $('name').classList.add('border-rose-500');
+      $('err').textContent = 'Digite seu nome ou vulgo para continuar.';
+      toast('Faltou seu nome ou vulgo');
+      try { $('name').focus(); } catch (e) {}
+      return;
+    }
+    if (!isValidIg(ig)) {
+      $('ig').classList.add('border-rose-500');
+      $('err').textContent = 'Informe um @ do Instagram válido (2 a 30 caracteres, sem espaços).';
+      toast('Informe seu @ do Instagram');
+      try { $('ig').focus(); } catch (e) {}
+      return;
+    }
+    if (!st.base) {
+      $('drop').classList.add('border-rose-500');
+      $('err').textContent = 'Envie sua foto ou toque em "⚡ Usar foto demo".';
+      toast('Escolha uma foto para continuar');
+      try { $('drop').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      return;
+    }
+
+    st.name = name;
+    st.ig = ig;
+    $('ig').value = ig;
+    goPage(2);
+    drawEdit();
+  });
+
+  $('viewLastCardBtn').addEventListener('click', function () {
+    if (st.blobUrl) goPage(3);
+  });
+
+  /* ==========================================================================
+     PÁGINA 2: ESTÚDIO (9 FILTROS PIXEL A PIXEL, STICKERS, FORMATO)
+     ========================================================================== */
+  var FILTERS = [
+    ['PURPLE NIGHT', function (r, g, b) { return [ct(r * 0.95 + 34, 1.1), ct(g * 0.72, 1.1), ct(b * 1.15 + 48, 1.1)]; }],
+    ['BLUE HAZE', function (r, g, b) { var l = (r + g + b) / 3; return [ct(r * 0.7 + l * 0.1, 0.95), ct(g * 0.92 + 14, 0.95), ct(b * 1.22 + 34, 0.95)]; }],
+    ['BLOOD MOON', function (r, g, b, x, y, w, h) { var dx = x / w - 0.5, dy = y / h - 0.5, v = 1 - Math.min(1, (dx * dx + dy * dy) * 1.9); return [ct(r * 1.25 + 36, 1.2) * (0.45 + 0.55 * v), ct(g * 0.55, 1.15) * (0.35 + 0.65 * v), ct(b * 0.78 + 22, 1.2) * (0.4 + 0.6 * v)]; }],
+    ['UNDERGROUND', function (r, g, b) { var l = 0.3 * r + 0.59 * g + 0.11 * b; return [ct(l + (r - l) * 0.5, 1.5), ct(l + (g - l) * 0.5, 1.5), ct(l + (b - l) * 0.5, 1.5)]; }],
+    ['DARK MODE', function (r, g, b, x, y, w, h) { var dx = x / w - 0.5, dy = y / h - 0.5, v = 1 - Math.min(1, (dx * dx + dy * dy) * 2.4), m = 0.5 * (0.3 + 0.7 * v); return [ct(r, 1.3) * m + 10, ct(g, 1.3) * m + 6, ct(b, 1.3) * m + 22]; }],
+    ['CHROME', function (r, g, b) { var l = ct(0.3 * r + 0.59 * g + 0.11 * b, 1.35); return [l * 0.94, l, l * 1.1 + 8]; }],
+    ['NOIR GOLD', function (r, g, b) { var l = ct(0.3 * r + 0.59 * g + 0.11 * b, 1.32); return [l * 1.18 + 12, l * 0.98 + 4, l * 0.62]; }],
+    ['VINTAGE TRAP', function (r, g, b) { var n = (Math.random() - 0.5) * 40; return [ct(r * 0.393 + g * 0.769 + b * 0.189, 0.9) + n + 14, ct(r * 0.349 + g * 0.686 + b * 0.168, 0.9) + n + 6, ct(r * 0.272 + g * 0.534 + b * 0.131, 0.9) + n + 18]; }],
+    ['NEON CITY', function (r, g, b) { var l = (0.3 * r + 0.59 * g + 0.11 * b) / 255, s = 1.5, L = l * 255; r = ct(L + (r - L) * s, 1.25); g = ct(L + (g - L) * s, 1.25); b = ct(L + (b - L) * s, 1.25); var sh = 1 - l; return [r + l * 70 - sh * 20, g - l * 10 + sh * 30, b + sh * 90 + l * 40]; }]
+  ];
+
+  function filtered(base, fi, k) {
+    var w = base.width, h = base.height;
+    var o = document.createElement('canvas');
+    o.width = w; o.height = h;
+    var c = o.getContext('2d');
+    c.drawImage(base, 0, 0);
+    if (fi < 0 || k <= 0) return o;
+    var d = c.getImageData(0, 0, w, h), p = d.data, f = FILTERS[fi][1];
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var i = (y * w + x) * 4, r = p[i], g = p[i + 1], b = p[i + 2];
+        var n = f(r, g, b, x, y, w, h);
+        p[i] = clamp(r + (n[0] - r) * k);
+        p[i + 1] = clamp(g + (n[1] - g) * k);
+        p[i + 2] = clamp(b + (n[2] - b) * k);
+      }
+    }
+    c.putImageData(d, 0, 0);
+    return o;
+  }
+
+  function cover(source, W, H) {
+    var o = filtered(source, st.filter, st.k);
+    var out = document.createElement('canvas');
+    out.width = W; out.height = H;
+    var s = Math.max(W / o.width, H / o.height);
+    var sw = W / s, sh = H / s;
+    out.getContext('2d').drawImage(o, (o.width - sw) / 2, (o.height - sh) / 2, sw, sh, 0, 0, W, H);
+    return out;
+  }
+
+  function drawStk(c, s, W, H, sel, isGoldSeal) {
+    var u = W * 0.07 * s.z;
+    c.save();
+    c.translate(s.x * W, s.y * H);
+    c.rotate(s.r * Math.PI / 180);
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+
+    if (s.e === 2) {
+      var R = u * 1.9;
+      var g = c.createLinearGradient(-R, -R, R, R);
+      if (isGoldSeal) {
+        g.addColorStop(0, '#fff2b0'); g.addColorStop(0.5, '#f5c542'); g.addColorStop(1, '#b8860b');
+        c.shadowColor = '#f5c542';
+      } else {
+        g.addColorStop(0, '#8b3dff'); g.addColorStop(1, '#2f6bff');
+        c.shadowColor = '#8b3dff';
+      }
+      c.shadowBlur = 24;
+      c.beginPath();
+      for (var i = 0; i < 28; i++) {
+        var a = i / 28 * Math.PI * 2, r = i % 2 ? R * 0.92 : R;
+        c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      c.closePath(); c.fillStyle = g; c.fill();
+      c.shadowBlur = 0; c.lineWidth = u * 0.07; c.strokeStyle = isGoldSeal ? '#241800' : '#ffffff';
+      c.beginPath(); c.arc(0, 0, R * 0.78, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = isGoldSeal ? '#1a1100' : '#ffffff';
+      var FF = '"Archivo Black",Impact,sans-serif';
+      c.font = (u * 0.34) + 'px ' + FF;
+      c.fillText(s.t.replace('SELO ', ''), 0, -R * 0.52);
+      if (s.n) {
+        var fs = u * 0.66;
+        c.font = fs + 'px ' + FF;
+        while (c.measureText(s.n).width > R * 1.38 && fs > u * 0.18) { fs *= 0.92; c.font = fs + 'px ' + FF; }
+        c.fillText(s.n, 0, u * 0.1);
+      } else {
+        c.font = (u * 0.52) + 'px ' + FF;
+        c.fillText('CENTRAL', 0, -u * 0.08);
+        c.fillText('MATUÊ', 0, u * 0.5);
+      }
+      c.font = (u * 0.26) + 'px ' + FF;
+      c.fillText(isGoldSeal ? '★ BRINDE ★' : 'TRAPMETER', 0, R * 0.55);
+      s.hw = s.hh = R;
+    } else if (s.e === 1) {
+      c.font = (u * 2) + 'px serif';
+      c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 14;
+      c.fillText(s.t, 0, 0);
+      s.hw = u * 1.1; s.hh = u * 1.1;
+    } else {
+      c.font = u + 'px "Archivo Black",Impact,sans-serif';
+      var w = c.measureText(s.t).width + u * 0.9, h = u * 1.5;
+      var g2 = c.createLinearGradient(-w / 2, 0, w / 2, 0);
+      g2.addColorStop(0, '#8b3dff'); g2.addColorStop(1, '#2f6bff');
+      c.shadowColor = '#8b3dff'; c.shadowBlur = 20;
+      rr(c, -w / 2, -h / 2, w, h, h / 2);
+      c.fillStyle = g2; c.fill();
+      c.shadowBlur = 0; c.lineWidth = Math.max(2, u * 0.08); c.strokeStyle = '#ffffff'; c.stroke();
+      c.fillStyle = '#ffffff'; c.fillText(s.t, 0, u * 0.04);
+      s.hw = w / 2; s.hh = h / 2;
+    }
+
+    if (sel) {
+      c.setLineDash([10, 8]);
+      c.lineWidth = 3;
+      c.strokeStyle = '#ffffff';
+      c.strokeRect(-s.hw - 8, -s.hh - 8, s.hw * 2 + 16, s.hh * 2 + 16);
+    }
+    c.restore();
+  }
+
+  function drawEdit() {
+    if (!st.previewBase) return;
+    var key = st.filter + '|' + st.k.toFixed(2);
+    if (!st.cache || st.cache.key !== key) {
+      st.cache = { key: key, c: cover(st.previewBase, 600, 640) };
+    }
+    var cv = $('cv');
+    cv.width = 900; cv.height = 960;
+    var c = cv.getContext('2d');
+    c.drawImage(st.cache.c, 0, 0, 900, 960);
+    for (var i = 0; i < st.stickers.length; i++) {
+      drawStk(c, st.stickers[i], 900, 960, i === st.sel, false);
+    }
+  }
+
+  function compositeHiRes() {
+    var o = document.createElement('canvas');
+    o.width = 900; o.height = 960;
+    var c = o.getContext('2d');
+    c.drawImage(cover(st.base, 900, 960), 0, 0);
+    for (var i = 0; i < st.stickers.length; i++) {
+      drawStk(c, st.stickers[i], 900, 960, false, false);
+    }
+    return o;
+  }
+
+  function syncStickerControls() {
+    var active = st.sel >= 0 && st.stickers[st.sel];
+    $('ssz').disabled = !active;
+    $('srot').disabled = !active;
+    if (active) {
+      $('ssz').value = Math.round(active.z * 100);
+      $('srot').value = Math.round(active.r);
+    }
+  }
+
+  function addStk(t, e) {
+    st.stickers.push({
+      t: t, e: e,
+      x: 0.5 + (Math.random() - 0.5) * 0.28,
+      y: 0.5 + (Math.random() - 0.5) * 0.36,
+      z: e ? 1.22 : 1,
+      r: e ? 0 : Math.round((Math.random() - 0.5) * 16)
+    });
+    st.sel = st.stickers.length - 1;
+    syncStickerControls();
+    drawEdit();
+    toast('Sticker colado — arraste direto na foto');
+  }
+
+  /* 3 Abas do Estúdio */
+  var stabs = document.querySelectorAll('.stab');
+  for (var ti = 0; ti < stabs.length; ti++) {
+    (function (tab) {
+      tab.addEventListener('click', function () {
+        for (var j = 0; j < stabs.length; j++) {
+          stabs[j].className = 'stab min-h-[42px] rounded-xl font-bold text-xs text-slate-400 hover:text-white transition';
+        }
+        tab.className = 'stab min-h-[42px] rounded-xl font-bold text-xs text-white bg-gradient-to-br from-trappu to-trapbl shadow-[0_4px_16px_rgba(139,61,255,0.45)] transition';
+
+        var panes = document.querySelectorAll('.tab-pane');
+        for (var p = 0; p < panes.length; p++) panes[p].classList.add('hidden');
+        $(tab.getAttribute('data-tab')).classList.remove('hidden');
+      });
+    })(stabs[ti]);
+  }
+
+  /* Popula os 9 filtros */
+  FILTERS.forEach(function (f, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = f[0];
+    b.className = i === 0
+      ? 'f-chip shrink-0 min-h-[38px] px-3.5 py-2 rounded-xl border border-purple-400 bg-trappu/30 text-white font-display text-[11px] shadow-[0_0_14px_rgba(139,61,255,0.45)] active:scale-95 transition whitespace-nowrap'
+      : 'f-chip shrink-0 min-h-[38px] px-3.5 py-2 rounded-xl border border-white/10 bg-[#080812] text-slate-200 font-display text-[11px] hover:border-white/25 active:scale-95 transition whitespace-nowrap';
+    b.addEventListener('click', function () {
+      st.filter = i;
+      var all = $('chips').querySelectorAll('.f-chip');
+      for (var j = 0; j < all.length; j++) {
+        all[j].className = j === i
+          ? 'f-chip shrink-0 min-h-[38px] px-3.5 py-2 rounded-xl border border-purple-400 bg-trappu/30 text-white font-display text-[11px] shadow-[0_0_14px_rgba(139,61,255,0.45)] active:scale-95 transition whitespace-nowrap'
+          : 'f-chip shrink-0 min-h-[38px] px-3.5 py-2 rounded-xl border border-white/10 bg-[#080812] text-slate-200 font-display text-[11px] hover:border-white/25 active:scale-95 transition whitespace-nowrap';
+      }
+      drawEdit();
+    });
+    $('chips').appendChild(b);
+  });
+
+  /* Popula Stickers (Selos, Tags Trap e Emojis) */
+  var SEL = ['SELO APROVADO', 'SELO OFICIAL', 'SELO ORIGINAL', 'SELO FÃ Nº 1'];
+  var TXT = ['AURA MÁXIMA', 'POSTURA', 'TRAP DE VERDADE', 'MODO NOTURNO', 'SEM DORMIR', 'NA PISTA', 'CHEFE', 'LENDÁRIO', 'RESPEITO', 'MARRA'];
+  var EMO = ['⛓️', '💎', '🔥', '💸', '🎤', '🖤', '💜', '👑', '🧊', '😈', '🔊', '⚡'];
+
+  SEL.map(function (t) { return [t, 2]; })
+    .concat(TXT.map(function (t) { return [t, 0]; }))
+    .concat(EMO.map(function (t) { return [t, 1]; }))
+    .forEach(function (pair) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = pair[0];
+      b.className = pair[1] === 1
+        ? 'min-h-[38px] px-3 py-1 rounded-xl border border-white/10 bg-[#080812] hover:border-trappu text-lg active:scale-95 transition'
+        : 'min-h-[38px] px-3 py-1.5 rounded-xl border border-white/10 bg-[#080812] hover:border-trappu text-white font-display text-[11px] active:scale-95 transition';
+      b.addEventListener('click', function () { addStk(pair[0], pair[1]); });
+      $('stk').appendChild(b);
+    });
+
+  $('k').addEventListener('input', function (e) {
+    st.k = Number(e.target.value) / 100;
+    $('kv').textContent = e.target.value + '%';
+    drawEdit();
+  });
+  $('ssz').addEventListener('input', function (e) {
+    if (st.sel >= 0 && st.stickers[st.sel]) { st.stickers[st.sel].z = Number(e.target.value) / 100; drawEdit(); }
+  });
+  $('srot').addEventListener('input', function (e) {
+    if (st.sel >= 0 && st.stickers[st.sel]) { st.stickers[st.sel].r = parseInt(e.target.value, 10); drawEdit(); }
+  });
+  $('sdel').addEventListener('click', function () {
+    if (st.sel >= 0) {
+      st.stickers.splice(st.sel, 1); st.sel = -1;
+      syncStickerControls(); drawEdit();
+      toast('Sticker removido');
+    } else {
+      toast('Toque em um sticker na foto para remover');
+    }
+  });
+  $('sclr').addEventListener('click', function () {
+    if (!st.stickers.length) { toast('Nenhum sticker na foto'); return; }
+    st.stickers = []; st.sel = -1;
+    syncStickerControls(); drawEdit();
+    toast('Stickers limpos');
+  });
+
+  var fmtCards = $('fmtRow').querySelectorAll('.fmt-card');
+  for (var fi = 0; fi < fmtCards.length; fi++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        st.fmt = btn.getAttribute('data-fmt');
+        for (var j = 0; j < fmtCards.length; j++) {
+          fmtCards[j].className = 'fmt-card p-3.5 rounded-2xl border border-white/10 bg-[#070710] text-left active:scale-95 transition';
+        }
+        btn.className = 'fmt-card p-3.5 rounded-2xl border border-trappu bg-gradient-to-br from-trappu/25 to-trapbl/15 text-left active:scale-95 transition';
+        toast(st.fmt === 'story' ? 'Formato Stories (9:16)' : 'Formato Feed (4:5)');
+      });
+    })(fmtCards[fi]);
+  }
+
+  /* Arraste de stickers via Pointer Events */
+  (function initDrag() {
+    var cv = $('cv'), drag = null;
+    function pos(e) {
+      var r = cv.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height];
+    }
+    cv.addEventListener('pointerdown', function (e) {
+      var xy = pos(e), x = xy[0], y = xy[1], hit = -1;
+      for (var i = st.stickers.length - 1; i >= 0; i--) {
+        var s = st.stickers[i];
+        if (Math.abs(x - s.x * 900) <= (s.hw || 64) && Math.abs(y - s.y * 960) <= (s.hh || 48)) { hit = i; break; }
+      }
+      st.sel = hit; drag = null;
+      if (hit >= 0) {
+        var s2 = st.stickers[hit];
+        drag = { dx: x - s2.x * 900, dy: y - s2.y * 960 };
+        try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      syncStickerControls();
+      drawEdit();
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!drag || st.sel < 0) return;
+      var xy = pos(e), s = st.stickers[st.sel];
+      s.x = Math.min(1, Math.max(0, (xy[0] - drag.dx) / 900));
+      s.y = Math.min(1, Math.max(0, (xy[1] - drag.dy) / 960));
+      drawEdit();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) {
+      cv.addEventListener(ev, function () { drag = null; });
+    });
+  })();
+
+  $('backToStart').addEventListener('click', function () { goPage(1); });
+
+  /* ==========================================================================
+     CÁLCULO DO PERFIL E 4 CARACTERÍSTICAS PESSOAIS: AURA, POSTURA, MARRA, CARISMA
+     ========================================================================== */
+  var PH = ['Medindo sua aura…', 'Analisando postura e marra…', 'Calculando seu carisma…', 'Montando seu card oficial…'];
+  var PHR = [
+    'Você ainda está chegando na cena, mas já despertou curiosidade.',
+    'Low profile total — o potencial tá guardado esperando o momento certo.',
+    'Ainda pisa devagar, mas já entendeu o peso do ambiente.',
+    'Começou a chamar atenção sem fazer força.',
+    'Já chega diferente no rolê e todo mundo percebe.',
+    'Tem presença própria e não precisa copiar ninguém.',
+    'Mistura calma com atitude na medida certa.',
+    'Quando entra no ambiente, o clima muda na hora.',
+    'Postura firme, olhar seguro e estilo bem definido.',
+    'Marra na dose certa: não força, só acontece.',
+    'Aura forte — difícil passar despercebido onde você pisa.',
+    'Carisma natural com presença de quem lidera o rolê.',
+    'Referência de postura e estilo sem levantar a voz.',
+    'Aura lá em cima: o ambiente inteiro acompanha seu ritmo.',
+    'Presença absurda. Quem conhece, respeita.',
+    'Nível máximo desbloqueado: você dita o ritmo da cena.'
+  ];
+  var ARCHS = {
+    low: ['Fora do Radar', 'Mistério da Cena'],
+    mid: ['Presença em Alta', 'Olhar Frio'],
+    high: ['Aura Intocável', 'Lobo da Madrugada', 'Postura de Chefe'],
+    legend: ['Lenda Viva', 'Dono da Cena']
+  };
+
+  function cls(s) {
+    var tier = s <= 30 ? 'ZERO TRAP' : (s <= 70 ? 'MEIO TRAP' : (s < 95 ? 'TRAP DE VERDADE' : 'LENDA DO TRAP'));
+    return [tier, PHR[Math.min(PHR.length - 1, Math.floor(s * PHR.length / 101))]];
+  }
+
+  function analyzePhotoMetrics(canvas) {
+    var t = document.createElement('canvas');
+    t.width = t.height = 16;
+    var tc = t.getContext('2d');
+    tc.drawImage(canvas, 0, 0, 16, 16);
+    var px = tc.getImageData(0, 0, 16, 16).data;
+    var lumSum = 0, satSum = 0, lums = [];
+    for (var i = 0; i < px.length; i += 4) {
+      var r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+      var l = 0.3 * r + 0.59 * g + 0.11 * b;
+      var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      lumSum += l;
+      satSum += mx > 0 ? (mx - mn) / mx : 0;
+      lums.push(l);
+    }
+    var lum = lumSum / 256, sat = satSum / 256, variance = 0;
+    for (var j = 0; j < lums.length; j++) variance += (lums[j] - lum) * (lums[j] - lum);
+    var contrast = Math.min(1, Math.sqrt(variance / 256) * 2.5);
+    return { lum: lum, sat: sat, contrast: contrast };
+  }
+
+  function computeProfile() {
+    var metrics = analyzePhotoMetrics(st.base);
+    var seedKey = st.name.toLowerCase() + '|' + st.ig + '|' + st.vibe + '|' + st.gen;
+    var R = rnd(hash(seedKey));
+
+    var fe = (1 - metrics.lum) * 0.6 + metrics.contrast * 0.4;
+    var fp = (hash(st.name.toLowerCase() + st.vibe) % 1000) / 1000;
+    var raw = 0.25 + fe * 0.28 + fp * 0.27 + R() * 0.2;
+    st.score = Math.round(Math.max(12, Math.min(100, (raw - 0.46) * 185 + 54)));
+
+    var jitter = function () { return Math.round((R() - 0.5) * 18); };
+    var cs = function (v) { return Math.max(15, Math.min(100, v)); };
+    st.stats = {
+      aura: cs(st.score + Math.round((0.5 - metrics.lum) * 16) + jitter()),
+      postura: cs(st.score + Math.round((metrics.contrast - 0.5) * 16) + jitter()),
+      marra: cs(st.score + jitter()),
+      carisma: cs(st.score + Math.round((metrics.sat - 0.4) * 16) + jitter())
+    };
+
+    var pool = st.score <= 30 ? ARCHS.low : (st.score <= 70 ? ARCHS.mid : (st.score < 95 ? ARCHS.high : ARCHS.legend));
+    st.arch = pool[hash(seedKey) % pool.length];
+  }
+
+  /* ==========================================================================
+     GERAÇÃO DO CARD PNG EM ALTA RESOLUÇÃO (STORIES 1080x1920 | FEED 1080x1350)
+     ========================================================================== */
+  function buildCard(isGolden, goldCode) {
+    var fontsP = Promise.resolve();
+    try {
+      if (document.fonts && document.fonts.load) {
+        fontsP = Promise.all([
+          document.fonts.load('60px "Archivo Black"'),
+          document.fonts.load('700 30px Inter')
+        ]).catch(function () {});
+      }
+    } catch (e) {}
+
+    return fontsP.then(function () {
+      var isFeed = st.fmt === 'feed';
+      var W = 1080, H = isFeed ? 1350 : 1920;
+      var cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var c = cv.getContext('2d');
+      var F = '"Archivo Black",Impact,"Arial Black",sans-serif';
+
+      // Fundo Normal ou Dourado
+      c.fillStyle = isGolden ? '#0d0902' : '#050508';
+      c.fillRect(0, 0, W, H);
+
+      var g = c.createRadialGradient(900, 110, 0, 900, 110, 860);
+      g.addColorStop(0, isGolden ? 'rgba(245,197,66,0.56)' : 'rgba(139,61,255,0.56)');
+      g.addColorStop(1, 'transparent');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+      g = c.createRadialGradient(120, H - 80, 0, 120, H - 80, 860);
+      g.addColorStop(0, isGolden ? 'rgba(255,235,148,0.44)' : 'rgba(47,107,255,0.52)');
+      g.addColorStop(1, 'transparent');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+      if (isGolden) {
+        var bgGrad = c.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#fff2b0'); bgGrad.addColorStop(0.5, '#f5c542'); bgGrad.addColorStop(1, '#b8860b');
+        c.lineWidth = 14; c.strokeStyle = bgGrad;
+        rr(c, 22, 22, W - 44, H - 44, 42); c.stroke();
+        c.lineWidth = 2.5; c.strokeStyle = 'rgba(255,240,170,0.55)';
+        rr(c, 40, 40, W - 80, H - 80, 32); c.stroke();
+
+        c.fillStyle = 'rgba(255,238,160,0.52)';
+        for (var sp = 0; sp < 48; sp++) {
+          var sx = ((sp * 197) % (W - 120)) + 60;
+          var sy = ((sp * 311) % (H - 120)) + 60;
+          c.beginPath(); c.arc(sx, sy, (sp % 4) + 1.8, 0, Math.PI * 2); c.fill();
+        }
+      }
+
+      // Topo
+      c.textAlign = 'center';
+      c.fillStyle = isGolden ? '#fff3b8' : '#ffffff';
+      c.shadowColor = isGolden ? '#f5c542' : '#8b3dff'; c.shadowBlur = 28;
+      c.font = (isFeed ? '64px ' : '78px ') + F;
+      c.fillText(isGolden ? 'TRAPMETER · GOLD' : 'TRAPMETER', W / 2, isFeed ? 105 : 136);
+      c.shadowBlur = 0;
+      c.fillStyle = isGolden ? '#f5c542' : '#9a9ab5';
+      c.font = '700 ' + (isFeed ? '23px' : '27px') + ' Inter,sans-serif';
+      c.fillText(isGolden ? 'EDIÇÃO DOURADA RARA · VALE BRINDE' : ('OFERECIDO POR ' + CONFIG.brandName.toUpperCase()), W / 2, isFeed ? 148 : 186);
+
+      // Foto editada em alta qualidade
+      var o = compositeHiRes();
+      var px = isFeed ? 165 : 90;
+      var py = isFeed ? 180 : 230;
+      var pw = isFeed ? 750 : 900;
+      var ph = isFeed ? 610 : 850;
+      var s = Math.max(pw / o.width, ph / o.height), sw = pw / s, sh = ph / s;
+
+      c.save();
+      c.shadowColor = isGolden ? '#f5c542' : '#8b3dff'; c.shadowBlur = 55;
+      rr(c, px, py, pw, ph, 34); c.fillStyle = '#000000'; c.fill();
+      c.restore();
+
+      c.save();
+      rr(c, px, py, pw, ph, 34); c.clip();
+      c.drawImage(o, (o.width - sw) / 2, (o.height - sh) / 2, sw, sh, px, py, pw, ph);
+      g = c.createLinearGradient(0, py + ph - 260, 0, py + ph);
+      g.addColorStop(0, 'transparent'); g.addColorStop(1, 'rgba(0,0,0,0.92)');
+      c.fillStyle = g; c.fillRect(px, py + ph - 260, pw, 260);
+      c.restore();
+
+      c.lineWidth = isGolden ? 7 : 4;
+      rr(c, px, py, pw, ph, 34);
+      c.strokeStyle = isGolden ? '#f5c542' : '#8b3dff';
+      c.stroke();
+
+      // Selo oficial personalizado com o nome do usuário
+      drawStk(c, {
+        t: isGolden ? 'SELO DOURADO' : 'SELO OFICIAL',
+        e: 2,
+        x: (px + pw - (isFeed ? 128 : 162)) / W,
+        y: (py + (isFeed ? 128 : 162)) / H,
+        z: isFeed ? 0.84 : 0.98,
+        r: -12,
+        n: st.name.toUpperCase()
+      }, W, H, false, isGolden);
+
+      // Nome + @ + Arquétipo na base da foto
+      var nm = st.name.toUpperCase(), fs = isFeed ? 56 : 70;
+      c.font = fs + 'px ' + F;
+      while (c.measureText(nm).width > pw - 44 && fs > 28) { fs -= 4; c.font = fs + 'px ' + F; }
+      c.fillStyle = '#ffffff';
+      c.fillText(nm, W / 2, py + ph - (isFeed ? 48 : 58));
+      c.fillStyle = isGolden ? '#ffe999' : '#c9a8ff';
+      c.font = '700 ' + (isFeed ? '22px' : '25px') + ' Inter,sans-serif';
+      c.fillText('@' + st.ig.toUpperCase() + '  ·  ' + st.arch.toUpperCase(), W / 2, py + ph - (isFeed ? 18 : 22));
+
+      // Porcentagem + Classificação
+      var res = cls(st.score), cl = res[0], q = res[1];
+      var afterPhoto = py + ph;
+
+      c.shadowColor = isGolden ? '#f5c542' : '#8b3dff'; c.shadowBlur = 38;
+      c.fillStyle = isGolden ? '#fff5c2' : '#ffffff';
+      c.font = (isFeed ? '144px ' : '202px ') + F;
+      c.fillText(st.score + '%', W / 2, afterPhoto + (isFeed ? 156 : 206));
+      c.shadowBlur = 0;
+
+      g = c.createLinearGradient(220, 0, 860, 0);
+      if (isGolden) { g.addColorStop(0, '#fff2b0'); g.addColorStop(1, '#f5c542'); }
+      else { g.addColorStop(0, '#b37dff'); g.addColorStop(1, '#00d4ff'); }
+      c.fillStyle = g;
+      c.font = (isFeed ? '46px ' : '62px ') + F;
+      c.fillText(cl, W / 2, afterPhoto + (isFeed ? 214 : 284));
+
+      // Barras das 4 Características Pessoais: AURA, POSTURA, MARRA, CARISMA
+      var barY = afterPhoto + (isFeed ? 248 : 326);
+      var statPairs = [
+        ['AURA', st.stats.aura],
+        ['POSTURA', st.stats.postura],
+        ['MARRA', st.stats.marra],
+        ['CARISMA', st.stats.carisma]
+      ];
+      var colW = 410, gap = 40, startX = (W - (colW * 2 + gap)) / 2;
+      statPairs.forEach(function (pair, idx) {
+        var col = idx % 2, row = Math.floor(idx / 2);
+        var bx = startX + col * (colW + gap);
+        var by = barY + row * (isFeed ? 46 : 58);
+
+        c.textAlign = 'left';
+        c.fillStyle = isGolden ? '#f5e6b3' : '#d2d2e8';
+        c.font = '800 ' + (isFeed ? '19px' : '22px') + ' Inter,sans-serif';
+        c.fillText(pair[0], bx, by);
+
+        c.textAlign = 'right';
+        c.fillStyle = '#ffffff';
+        c.font = (isFeed ? '19px ' : '22px ') + F;
+        c.fillText(pair[1] + '%', bx + colW, by);
+
+        var bh = isFeed ? 10 : 12;
+        rr(c, bx, by + 10, colW, bh, 6);
+        c.fillStyle = isGolden ? '#2a2008' : '#1b1b2e'; c.fill();
+
+        rr(c, bx, by + 10, Math.max(12, colW * (pair[1] / 100)), bh, 6);
+        var bg = c.createLinearGradient(bx, 0, bx + colW, 0);
+        if (isGolden) { bg.addColorStop(0, '#ffe88a'); bg.addColorStop(1, '#d89b12'); }
+        else { bg.addColorStop(0, '#8b3dff'); bg.addColorStop(1, '#00d4ff'); }
+        c.fillStyle = bg; c.fill();
+      });
+
+      // Código Dourado ou Frase
+      c.textAlign = 'center';
+      if (isGolden && goldCode) {
+        var boxY = barY + (isFeed ? 104 : 138);
+        rr(c, W / 2 - 290, boxY, 580, 68, 16);
+        c.fillStyle = 'rgba(245,197,66,0.16)'; c.fill();
+        c.lineWidth = 3; c.strokeStyle = '#f5c542'; c.stroke();
+        c.fillStyle = '#fff3b8';
+        c.font = '31px ' + F;
+        c.fillText('CÓDIGO: ' + goldCode, W / 2, boxY + 46);
+      } else if (!isFeed) {
+        c.fillStyle = '#dcdcf0';
+        c.font = 'italic 600 28px Inter,sans-serif';
+        var words = q.split(' '), line = '', y = barY + 150;
+        for (var wi = 0; wi < words.length; wi++) {
+          var test = line + words[wi] + ' ';
+          if (c.measureText(test).width > 860) { c.fillText(line.trim(), W / 2, y); line = words[wi] + ' '; y += 38; }
+          else line = test;
+        }
+        c.fillText(line.trim(), W / 2, y);
+      }
+
+      // Rodapé viral
+      var footY = H - (isFeed ? 62 : 92);
+      c.fillStyle = isGolden ? '#e5cb80' : '#9a9ab5';
+      c.font = '700 ' + (isFeed ? '21px' : '24px') + ' Inter,sans-serif';
+      var subFooter = st.challenge
+        ? ('DESAFIO VS ' + st.challenge.name + ' (' + st.challenge.score + '%)  ·  FAÇA O SEU')
+        : (isGolden ? 'ENVIE NO DIRECT PARA RESGATAR SEU BRINDE' : 'DESCUBRA O SEU NÍVEL DE TRAP');
+      c.fillText(subFooter, W / 2, footY);
+
+      c.fillStyle = '#ffffff';
+      c.font = (isFeed ? '25px ' : '31px ') + F;
+      c.fillText(CONFIG.siteDisplay + '  ·  ' + CONFIG.instagramHandle.toUpperCase(), W / 2, footY + (isFeed ? 34 : 46));
+
+      return new Promise(function (resolve) {
+        cv.toBlob(function (blob) {
+          resolve(blob);
+        }, 'image/png');
+      });
+    });
+  }
+
+  /* ==========================================================================
+     GERAR CARD E AVANÇAR PARA A PÁGINA 3
+     ========================================================================== */
+  $('mk').addEventListener('click', function () {
+    if (st.isGenerating) return;
+    if (!st.base) {
+      toast('Volte e escolha uma foto primeiro.');
+      goPage(1);
+      return;
+    }
+
+    var used = getUsedAttempts(st.ig);
+    if (!st.adminUnlimited && used >= CONFIG.security.maxAttempts && !st.forceNextGold) {
+      toast('Limite de 3 cards atingido para @' + st.ig);
+      updateAttemptsUI();
+      return;
+    }
+
+    st.isGenerating = true;
+    computeProfile();
+
+    // Overlay rápido de carregamento (1.4s)
+    var ov = $('loadingOverlay');
+    ov.classList.remove('hidden');
+    ov.classList.add('flex');
+    var stepIdx = 0;
+    $('phrase').textContent = PH[0];
+    $('lb').style.width = '20%';
+    var iv = setInterval(function () {
+      stepIdx++;
+      $('phrase').textContent = PH[stepIdx % PH.length];
+      $('lb').style.width = Math.min(96, 20 + stepIdx * 28) + '%';
+    }, 340);
+
+    authorizeCardGeneration().then(function (auth) {
+      if (!auth.allowed) {
+        clearInterval(iv);
+        ov.classList.add('hidden'); ov.classList.remove('flex');
+        st.isGenerating = false;
+        toast(auth.message || 'Limite atingido.');
+        updateAttemptsUI();
+        return;
+      }
+
+      st.isGolden = !!auth.isGolden;
+      st.goldCode = auth.goldCode || null;
+
+      var cardP = buildCard(st.isGolden, st.goldCode);
+      var waitP = new Promise(function (r) { setTimeout(r, 1400); });
+
+      Promise.all([cardP, waitP]).then(function (results) {
+        clearInterval(iv);
+        ov.classList.add('hidden'); ov.classList.remove('flex');
+        st.isGenerating = false;
+
+        st.blob = results[0];
+        if (st.blobUrl) { try { URL.revokeObjectURL(st.blobUrl); } catch (e) {} }
+        if (st.blob) st.blobUrl = URL.createObjectURL(st.blob);
+
+        renderResultPage();
+      });
+    });
+  });
+
+  function renderResultPage() {
+    goPage(3);
+
+    var infoParts = [st.name.toUpperCase(), '@' + st.ig.toUpperCase(), st.vibe];
+    if (st.gen) infoParts.push(st.gen.toUpperCase());
+    $('who').textContent = infoParts.join('  ·  ');
+
+    var res = cls(st.score);
+    $('pct').classList.toggle('gold-txt', st.isGolden);
+    $('cls').textContent = '';
+    $('arch').textContent = '';
+    $('quote').textContent = '';
+    $('statsGrid').innerHTML = '';
+    $('vsRes').classList.add('hidden');
+
+    if (st.blobUrl) $('cardimg').src = st.blobUrl;
+    $('cardimg').classList.toggle('gold-glow-img', st.isGolden);
+    $('cardHeading').textContent = st.isGolden ? '🏆 Card Dourado pronto!' : 'Seu card está pronto';
+
+    if (st.isGolden && st.goldCode) {
+      $('goldCodeDisplay').textContent = st.goldCode;
+      $('goldModalCode').textContent = st.goldCode;
+      $('goldWinnerName').textContent = st.name;
+      $('goldPrizeBox').classList.remove('hidden');
+      openModal('goldOverlay');
+      burst(100, true);
+      setTimeout(function () { burst(100, true); }, 550);
+      AUDIO.sfxGoldWin();
+    } else {
+      $('goldPrizeBox').classList.add('hidden');
+    }
+
+    var t0 = performance.now(), dur = 1200;
+    function tick(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      $('pct').textContent = Math.round(st.score * e) + '%';
+      if (p < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        $('cls').textContent = res[0];
+        $('arch').textContent = 'ARQUÉTIPO · ' + st.arch;
+        $('quote').textContent = '“' + res[1] + '”';
+
+        var pctEl = $('pct');
+        pctEl.classList.remove('pop'); void pctEl.offsetWidth; pctEl.classList.add('pop');
+        if (!st.isGolden) {
+          burst(st.score, false);
+          AUDIO.sfxReveal(st.score);
+        }
+
+        if (st.challenge) {
+          var diff = st.score - st.challenge.score;
+          var vb = $('vsRes');
+          vb.classList.remove('hidden');
+          if (diff > 0) {
+            vb.className = 'my-3 p-3 rounded-2xl text-xs font-bold leading-snug border border-emerald-400/60 bg-emerald-400/15 text-emerald-100';
+            vb.textContent = '🏆 Você superou ' + st.challenge.name + ' (' + st.challenge.score + '%) por +' + diff + '%!';
+          } else if (diff === 0) {
+            vb.className = 'my-3 p-3 rounded-2xl text-xs font-bold leading-snug border border-emerald-400/60 bg-emerald-400/15 text-emerald-100';
+            vb.textContent = '🤝 Empate técnico com ' + st.challenge.name + ' (' + st.challenge.score + '%)!';
+          } else {
+            vb.className = 'my-3 p-3 rounded-2xl text-xs font-bold leading-snug border border-rose-500/60 bg-rose-500/15 text-rose-100';
+            vb.textContent = '⚡ ' + st.challenge.name + ' ainda lidera com ' + st.challenge.score + '% (faltou ' + Math.abs(diff) + '%).';
+          }
+        }
+
+        var items = [
+          ['AURA', st.stats.aura],
+          ['POSTURA', st.stats.postura],
+          ['MARRA', st.stats.marra],
+          ['CARISMA', st.stats.carisma]
+        ];
+        items.forEach(function (pair) {
+          var box = document.createElement('div');
+          box.className = 'p-3 rounded-2xl bg-[#070710] border border-white/10';
+          box.innerHTML =
+            '<div class="flex items-center justify-between mb-1.5">' +
+              '<span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">' + pair[0] + '</span>' +
+              '<span class="font-display text-xs text-white">' + pair[1] + '%</span>' +
+            '</div>' +
+            '<div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">' +
+              '<div class="stat-fill h-full w-0 rounded-full bg-gradient-to-r from-trappu to-trapcy transition-all duration-700 ease-out"></div>' +
+            '</div>';
+          $('statsGrid').appendChild(box);
+          requestAnimationFrame(function () {
+            box.querySelector('.stat-fill').style.width = pair[1] + '%';
+          });
+        });
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ==========================================================================
+     AÇÕES DA PÁGINA 3 E OVERLAY DO CARD DOURADO
+     ========================================================================== */
+  $('closeGoldOverlay').addEventListener('click', function () { closeModal('goldOverlay'); });
+  $('copyGoldCode').addEventListener('click', function () {
+    if (st.goldCode) copyText(st.goldCode, 'Código ' + st.goldCode + ' copiado! Envie no Direct 🏆');
+  });
+  $('copyGoldModalCode').addEventListener('click', function () {
+    if (st.goldCode) copyText(st.goldCode, 'Código ' + st.goldCode + ' copiado! Envie no Direct 🏆');
+  });
+
+  $('backToEdit').addEventListener('click', function () {
+    goPage(2);
+    drawEdit();
+  });
+
+  $('redo').addEventListener('click', function () {
+    st.stickers = []; st.sel = -1; st.cache = null;
+    syncStickerControls();
+    goPage(1);
+  });
+
+  $('dl').addEventListener('click', function () {
+    if (!st.blobUrl) return;
+    try {
+      var a = document.createElement('a');
+      a.href = st.blobUrl;
+      a.download = 'trapmeter-' + (st.isGolden ? 'GOLD-' : '') + (st.name.toLowerCase().replace(/[^a-z0-9]/g, '') || 'card') + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('⬇️ Baixando seu card…');
+    } catch (e) {}
+    $('hint').textContent = 'Se o download não iniciar, segure a imagem acima e escolha “Salvar imagem”.';
+  });
+
+  function getChallengeUrl() {
+    try {
+      var u = new URL(CONFIG.siteUrl);
+      u.searchParams.set('desafio', st.name.trim());
+      u.searchParams.set('score', String(st.score));
+      return u.toString();
+    } catch (e) {
+      return CONFIG.siteUrl + '?desafio=' + encodeURIComponent(st.name.trim()) + '&score=' + st.score;
+    }
+  }
+
+  $('sh').addEventListener('click', function () {
+    if (!st.blob) { toast('Segure a imagem acima para salvar e compartilhar!'); return; }
+    try {
+      var f = new File([st.blob], st.isGolden ? 'trapmeter-dourado.png' : 'trapmeter.png', { type: 'image/png' });
+      var text = st.isGolden
+        ? ('🏆 DESBLOQUEEI O CARD DOURADO NO TRAPMETER! Tirei ' + st.score + '% (' + st.arch + ') 🔥 ' + getChallengeUrl())
+        : ('Tirei ' + st.score + '% no TRAPMETER (' + st.arch + ') 🔥 Consegue bater? ' + getChallengeUrl());
+      var payload = { files: [f], title: 'TRAPMETER', text: text };
+      if (navigator.canShare && navigator.canShare(payload)) {
+        navigator.share(payload).catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    $('hint').textContent = 'Compartilhamento direto indisponível aqui. Segure a imagem acima para salvar e poste nos Stories!';
+    toast('Segure a imagem acima para salvar e postar!');
+  });
+
+  $('challengeBtn').addEventListener('click', function () {
+    var url = getChallengeUrl();
+    var text = 'Tirei ' + st.score + '% no TRAPMETER (' + st.arch + ') 🔥 Duvido você passar: ' + url;
+    try {
+      if (navigator.share) {
+        navigator.share({ title: 'Desafio TRAPMETER', text: text, url: url }).catch(function (err) {
+          if (!err || err.name !== 'AbortError') copyText(text, '🔥 Link do desafio copiado! Manda no WhatsApp.');
+        });
+        return;
+      }
+    } catch (e) {}
+    copyText(text, '🔥 Link do desafio copiado! Manda no WhatsApp.');
+  });
+
+  $('copyTag').addEventListener('click', function () {
+    copyText(CONFIG.instagramHandle, CONFIG.instagramHandle + ' copiado!');
+  });
+
+  /* ==========================================================================
+     FUNDO ANIMADO: PARTÍCULAS NEON + EQUALIZADOR MUSICAL + CONFETES
+     ========================================================================== */
+  (function initParticles() {
+    var cv = $('bg');
+    var c = cv.getContext('2d'), W = 0, H = 0, P = [];
+    function resize() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+    for (var i = 0; i < 44; i++) {
+      P.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 2.1 + 0.6,
+        v: Math.random() * 0.48 + 0.14,
+        h: Math.random() < 0.5 ? '139,61,255' : '0,212,255'
+      });
+    }
+    (function frame() {
+      c.clearRect(0, 0, W, H);
+      for (var j = 0; j < P.length; j++) {
+        var p = P[j];
+        p.y -= p.v;
+        if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+        c.fillStyle = 'rgba(' + p.h + ',0.48)';
+        c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+      }
+      requestAnimationFrame(frame);
+    })();
+  })();
+
+  (function initEq() {
+    var eq = $('eqBars');
+    for (var i = 0; i < 32; i++) {
+      var b = document.createElement('i');
+      b.style.animationDelay = ((i * 37) % 900) / 1000 + 's';
+      b.style.animationDuration = (0.54 + ((i * 53) % 48) / 100) + 's';
+      eq.appendChild(b);
+    }
+  })();
+
+  var confAnimId = null;
+  function burst(sc, goldMode) {
+    var cf = $('conf');
+    var c = cf.getContext('2d');
+    cf.width = window.innerWidth; cf.height = window.innerHeight;
+    var n = goldMode ? 220 : (sc > 70 ? 140 : (sc > 30 ? 80 : 40));
+    var col = goldMode
+      ? ['#fff4ba', '#f5c542', '#d89b12', '#ffffff', '#ffd700']
+      : ['#8b3dff', '#00d4ff', '#ffffff', '#b37dff'];
+    var P = [];
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var v = goldMode ? (Math.random() * 12 + 5) : (Math.random() * 9 + 4);
+      P.push({
+        x: goldMode ? (Math.random() * cf.width) : (cf.width / 2),
+        y: goldMode ? (-20 - Math.random() * 140) : (cf.height * 0.34),
+        vx: goldMode ? ((Math.random() - 0.5) * 6) : (Math.cos(a) * v),
+        vy: goldMode ? (Math.random() * 5 + 3) : (Math.sin(a) * v - 5),
+        r: Math.random() * 5.5 + 3,
+        c: col[i % col.length],
+        rot: Math.random() * 6,
+        vr: (Math.random() - 0.5) * 0.34
+      });
+    }
+    if (confAnimId) cancelAnimationFrame(confAnimId);
+    var fr = 0, maxFr = goldMode ? 210 : 140;
+    (function loop() {
+      c.clearRect(0, 0, cf.width, cf.height);
+      for (var j = 0; j < P.length; j++) {
+        var p = P[j];
+        p.vy += goldMode ? 0.14 : 0.27;
+        p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.rot += p.vr;
+        c.save(); c.translate(p.x, p.y); c.rotate(p.rot);
+        c.fillStyle = p.c; c.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        c.restore();
+      }
+      if (++fr < maxFr) confAnimId = requestAnimationFrame(loop);
+      else c.clearRect(0, 0, cf.width, cf.height);
+    })();
+  }
+
+  /* ==========================================================================
+     BOOT INICIAL
+     ========================================================================== */
+  goPage(1);
+  renderBeatsUI();
+  updateAttemptsUI();
+  // Tenta iniciar o beat imediatamente (e libera no 1º gesto caso o navegador segure autoplay)
+  AUDIO.start(true);
+})();
+</script>
+</body>
+</html>
